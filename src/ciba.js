@@ -8,7 +8,7 @@ import {
   validateCibaUnit,
 } from "./ciba-data.js";
 import { validateCibaAudio } from "./aliyun-audio.js";
-import { cibaClozeSession, cibaSession } from "./ciba-client.js";
+import { cibaClozeSession, cibaSession, cibaUnitReset } from "./ciba-client.js";
 
 const content = document.getElementById("ciba-content");
 let routeVersion = 0;
@@ -57,6 +57,41 @@ function showLinks(title, links, back) {
   cards.append(...links);
   content.replaceChildren(element("h2", title), cards);
   if (back) content.prepend(back);
+}
+
+function vocabularyResetControl(level, unit, isCurrent) {
+  const session = cibaUnitReset(level.id, unit.id);
+  const controls = element("div", "", "ciba-reset");
+  const status = element("p");
+  status.setAttribute("role", "status");
+  let pendingRound;
+  const clear = button("清空本单元背单词记录", async () => {
+    clear.disabled = true;
+    try {
+      const round = pendingRound ?? (await session.currentRound());
+      if (!isCurrent() || !controls.isConnected) return;
+      if (
+        !window.confirm(
+          `即将永久清空 ${level.label} · ${unit.title} 的每日背单词练习历史，包括题目、作答和熟练度。确定清空吗？`,
+        )
+      )
+        return;
+      // A retry after an uncertain response must keep the original confirmation.
+      pendingRound = round;
+      status.textContent = "正在清空本单元背单词记录…";
+      const { applied } = await session.clear(round);
+      pendingRound = undefined;
+      status.textContent = applied
+        ? "本单元背单词记录已清空。"
+        : "这次清空已处理，后续的练习记录已保留。";
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      clear.disabled = false;
+    }
+  });
+  controls.append(clear, status);
+  return controls;
 }
 
 function wordSection(title, entries) {
@@ -140,8 +175,8 @@ function practicePanel(host, session, batch, driver, isCurrent, loadNext) {
         practicePanel(host, session, updated, driver, isCurrent, loadNext);
     } catch (error) {
       if (!isActive()) return;
-      if (error.code === "day_changed") {
-        showExpired();
+      if (error.code === "day_changed" || error.code === "practice_reset") {
+        showBatchUnavailable(error.code);
         return;
       }
       replacing = false;
@@ -155,10 +190,18 @@ function practicePanel(host, session, batch, driver, isCurrent, loadNext) {
   view.append(panel, next, switchStatus);
   host.replaceChildren(view);
 
-  function showExpired() {
+  function showBatchUnavailable(code) {
+    const reset = code === "practice_reset";
     view.replaceChildren(
-      element("p", "练习日期已更换，已提交的结果已保存。"),
-      button("进入今天的练习", () => window.location.reload()),
+      element(
+        "p",
+        reset
+          ? "本单元背单词记录已清空。"
+          : "练习日期已更换，已提交的结果已保存。",
+      ),
+      button(reset ? "重新进入练习" : "进入今天的练习", () =>
+        window.location.reload(),
+      ),
     );
   }
 
@@ -204,8 +247,9 @@ function practicePanel(host, session, batch, driver, isCurrent, loadNext) {
               );
               return;
             }
-            if (error.code !== "day_changed") throw error;
-            showExpired();
+            if (error.code !== "day_changed" && error.code !== "practice_reset")
+              throw error;
+            showBatchUnavailable(error.code);
             return;
           }
           if (!questionIsActive()) return;
@@ -378,7 +422,14 @@ async function showUnit(level, reference, isCurrent) {
       unit.entries.filter(({ section }) => section === "phrase"),
     ),
   );
-  await preparePractice(lesson, [level.id, unit.id], unit.entries, isCurrent);
+  const preparing = preparePractice(
+    lesson,
+    [level.id, unit.id],
+    unit.entries,
+    isCurrent,
+  );
+  lesson.append(vocabularyResetControl(level, unit, isCurrent));
+  await preparing;
 }
 
 async function showCloze(level, unit, isCurrent) {

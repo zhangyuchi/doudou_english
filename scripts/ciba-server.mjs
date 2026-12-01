@@ -23,6 +23,8 @@ import {
 } from "../src/ciba-session.js";
 
 const defaultUser = "doudou";
+const unitResetPath = /^\/api\/ciba\/reset-vocabulary\/([^/]+)\/(u\d{2,3})$/;
+const practiceScopeKey = "user_id=? AND level=? AND scope=?";
 const badRequest = (message) =>
   new CibaPracticeError("invalid_request", message);
 
@@ -87,6 +89,10 @@ function openDatabase(path) {
       user_id TEXT NOT NULL, level TEXT NOT NULL, scope TEXT NOT NULL,
       payload TEXT NOT NULL, PRIMARY KEY (user_id, level, scope)
     ) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS ciba_unit_reset (
+      user_id TEXT NOT NULL, level TEXT NOT NULL, scope TEXT NOT NULL,
+      round_floor INTEGER NOT NULL, PRIMARY KEY (user_id, level, scope)
+    ) WITHOUT ROWID;
   `);
   return database;
 }
@@ -140,6 +146,7 @@ const errorStatus = {
   missing_batch: 409,
   day_changed: 409,
   batch_changed: 409,
+  practice_reset: 409,
   too_large: 413,
 };
 
@@ -158,10 +165,28 @@ export function createCibaServer({ databasePath, contentRoot, origin }) {
   const writeProgress = database.prepare(
     "INSERT OR REPLACE INTO ciba_progress VALUES (?, ?, ?, ?)",
   );
+  const readReset = database.prepare(
+    `SELECT round_floor FROM ciba_unit_reset WHERE ${practiceScopeKey}`,
+  );
+  const resetRoundOf = (key) => readReset.get(...key)?.round_floor ?? 0;
+  const saveReset = database.prepare(
+    "INSERT OR REPLACE INTO ciba_unit_reset VALUES (?, ?, ?, ?)",
+  );
+  const readMaxRound = database.prepare(
+    `SELECT MAX(round) AS latest FROM ciba_batches WHERE ${practiceScopeKey}`,
+  );
+  const clearBatches = database.prepare(
+    `DELETE FROM ciba_batches WHERE ${practiceScopeKey}`,
+  );
+  const clearProgress = database.prepare(
+    `DELETE FROM ciba_progress WHERE ${practiceScopeKey}`,
+  );
   const server = createServer(async (request, response) => {
     const action = request.url;
     // A future login must supply this identity from the verified server session.
     const user = defaultUser;
+    const resetMatch = unitResetPath.exec(action);
+    const resetKey = resetMatch && [user, resetMatch[1], resetMatch[2]];
     try {
       if (request.method === "GET" && action === "/api/ciba/status") {
         const ready = join(realpathSync(contentRoot), ".release-complete");
@@ -171,11 +196,18 @@ export function createCibaServer({ databasePath, contentRoot, origin }) {
         send(response, 200, { user, contentRelease: version });
         return;
       }
-      const operation = {
-        "/api/ciba/start": ["level", "scope"],
-        "/api/ciba/next": ["level", "scope", "day", "round"],
-        "/api/ciba/answer": ["level", "scope", "day", "round", "entryId"],
-      }[action];
+      if (request.method === "GET" && resetKey) {
+        contentScope(contentRoot, resetKey[1], resetKey[2], false);
+        send(response, 200, { resetRound: resetRoundOf(resetKey) });
+        return;
+      }
+      const operation = resetKey
+        ? ["resetRound"]
+        : {
+            "/api/ciba/start": ["level", "scope"],
+            "/api/ciba/next": ["level", "scope", "day", "round"],
+            "/api/ciba/answer": ["level", "scope", "day", "round", "entryId"],
+          }[action];
       if (request.method !== "POST" || !operation) {
         send(response, 404, { code: "not_found", message: "未找到练习接口。" });
         return;
@@ -204,6 +236,26 @@ export function createCibaServer({ databasePath, contentRoot, origin }) {
         ? [...operation, cloze ? "text" : "choice"]
         : operation;
       if (!exactFields(body, fields)) throw badRequest("练习请求字段无效。");
+      if (resetKey) {
+        if (!validRound(body.resetRound))
+          throw badRequest("清空确认标识无效。");
+        contentScope(contentRoot, resetKey[1], resetKey[2], false);
+        const result = runTransaction(database, () => {
+          const current = resetRoundOf(resetKey);
+          if (body.resetRound < current)
+            return { resetRound: current, applied: false };
+          if (body.resetRound !== current)
+            throw badRequest("清空确认标识无效。");
+          const floor =
+            Math.max(current, readMaxRound.get(...resetKey).latest ?? 0) + 1;
+          saveReset.run(...resetKey, floor);
+          clearBatches.run(...resetKey);
+          clearProgress.run(...resetKey);
+          return { resetRound: floor, applied: true };
+        });
+        send(response, 200, result);
+        return;
+      }
       if (cloze && action === "/api/ciba/next")
         throw badRequest("看句填空每天练习一轮。");
 
@@ -215,6 +267,12 @@ export function createCibaServer({ databasePath, contentRoot, origin }) {
         throw badRequest("练习批次标识无效。");
       const key = [user, level, scope];
       const batch = runTransaction(database, () => {
+        const floor = cloze || scope === "review" ? 0 : resetRoundOf(key);
+        if (!starting && round < floor)
+          throw new CibaPracticeError(
+            "practice_reset",
+            "本单元背单词记录已清空，请重新进入练习。",
+          );
         const loaded = readBatch.get(...key, starting ? today : day);
         const active = loaded && JSON.parse(loaded.payload);
         if (starting && active) return active;
@@ -247,6 +305,7 @@ export function createCibaServer({ databasePath, contentRoot, origin }) {
         }
         if (!entries.length) throw badRequest("暂无可练习的词汇。");
         const newBatch = drawCibaBatch(today, scope, entries, progress, active);
+        if (!active) newBatch.round = floor;
         writeBatch.run(...key, today, newBatch.round, JSON.stringify(newBatch));
         return newBatch;
       });

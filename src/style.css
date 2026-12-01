@@ -227,6 +227,17 @@ a {
   background: #fffefb;
   color: var(--green);
 }
+.ciba-reset {
+  margin-top: 24px;
+}
+.ciba-reset .ciba-action {
+  border: 1px solid var(--line);
+  background: #fffefb;
+  color: #843a2a;
+}
+.ciba-reset p:empty {
+  margin: 0;
+}
 .ciba-question {
   font-size: clamp(22px, 4vw, 32px);
   font-weight: 650;

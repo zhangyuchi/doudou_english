@@ -17,9 +17,11 @@ async function request(action, body) {
     response = await fetch(new URL(`api/ciba/${action}`, document.baseURI), {
       cache: "no-store",
       redirect: "manual",
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      ...(body !== undefined && {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }),
     });
   } catch {
     throw new Error("暂时无法连接练习服务器，请重试。");
@@ -69,5 +71,18 @@ export function cibaClozeSession(level, unit) {
     start: () => request("start", route),
     answer: ({ day, round }, entryId, text) =>
       request("answer", { ...route, day, round, entryId, text }),
+  };
+}
+
+export function cibaUnitReset(level, unit) {
+  const action = `reset-vocabulary/${level}/${unit}`;
+  return {
+    async currentRound() {
+      const { resetRound } = await request(action);
+      if (!Number.isSafeInteger(resetRound) || resetRound < 0)
+        throw new Error("暂时无法确认练习状态，请重试。");
+      return resetRound;
+    },
+    clear: (resetRound) => request(action, { resetRound }),
   };
 }

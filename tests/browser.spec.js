@@ -127,6 +127,72 @@ test("词霸 sentence cloze shows only English before submission and resumes aft
   }
 });
 
+test("词霸 unit vocabulary reset requires confirmation and retries the same request", async ({
+  page,
+}) => {
+  const rounds = [];
+  let reads = 0;
+  let resetRound = 7;
+  await page.route(
+    "**/api/ciba/reset-vocabulary/grade7-term1/u01",
+    async (route) => {
+      if (route.request().method() === "GET") {
+        reads++;
+        await route.fulfill({ json: { resetRound } });
+        return;
+      }
+      rounds.push(route.request().postDataJSON().resetRound);
+      if (rounds.length === 1) resetRound++;
+      await route.fulfill(
+        rounds.length === 1
+          ? {
+              status: 503,
+              json: { code: "unavailable", message: "暂时无法保存，请重试。" },
+            }
+          : { json: { resetRound, applied: false } },
+      );
+    },
+  );
+
+  await page.goto("/?list=ciba");
+  const reset = page.getByRole("button", { name: "清空本单元背单词记录" });
+  const level = page.getByRole("link", { name: "初一上" });
+  await expect(level).toBeVisible();
+  await expect(page.getByRole("button", { name: /清空.*背单词/ })).toHaveCount(
+    0,
+  );
+  await level.click();
+  await page.getByRole("link", { name: "Unit 1", exact: true }).click();
+  let confirmation;
+  page.once("dialog", async (dialog) => {
+    confirmation = dialog.message();
+    await dialog.dismiss();
+  });
+  await reset.click();
+  await expect(reset).toBeEnabled();
+  expect(confirmation).toMatch(/初一上 · Unit 1.*每日背单词.*熟练度/s);
+  expect(rounds).toEqual([]);
+
+  page.once("dialog", (dialog) => dialog.accept());
+  await reset.click();
+  await expect(page.getByText("暂时无法保存，请重试。")).toBeVisible();
+  page.once("dialog", (dialog) => dialog.accept());
+  await reset.click();
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: "这次清空已处理，后续的练习记录已保留。" }),
+  ).toBeVisible();
+  expect(rounds).toEqual([7, 7]);
+  expect(reads).toBe(2);
+  await page.getByRole("link", { name: "返回单元选择" }).click();
+  await page.getByRole("link", { name: "总复习" }).click();
+  await expect(
+    page.getByRole("heading", { name: "初一上 · 总复习" }),
+  ).toBeVisible();
+  await expect(reset).toHaveCount(0);
+});
+
 test("词霸 selects a unit and asks one translation after three completed plays", async ({
   page,
 }) => {
