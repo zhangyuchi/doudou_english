@@ -1,5 +1,4 @@
-import { pronunciationWord, validateAliyunManifest } from "./aliyun-audio.js";
-import { normalizeWord } from "./audio.js";
+import { normalizeWord, pronunciationWord } from "./audio.js";
 
 const levelIdPattern = /^grade[1-9][0-9]?-term[12]$/;
 const unitIdPattern = /^u\d{2,3}$/;
@@ -29,6 +28,7 @@ export function validateCibaCatalog(catalog) {
         !unitIdPattern.test(unit?.id) ||
         !present(unit.title, 100) ||
         !digestPattern.test(unit.revision) ||
+        (unit.cloze !== undefined && typeof unit.cloze !== "boolean") ||
         unitIds.has(unit.id)
       )
         throw new Error("词霸目录包含无效或重复的单元。");
@@ -40,6 +40,39 @@ export function validateCibaCatalog(catalog) {
 
 export function cibaUnitFile(levelId, unit) {
   return `${levelId}/${unit.id}.${unit.revision}.json`;
+}
+
+export function cibaClozeFile(levelId, unit) {
+  return `${levelId}/${unit.id}.cloze.json`;
+}
+
+export function validateCibaCloze(questions, entries) {
+  if (!Array.isArray(questions) || !questions.length)
+    throw new Error("看句填空题库不能为空。");
+  const wordIds = new Set(entries.map(({ id }) => id));
+  const questionIds = new Set();
+  for (const question of questions) {
+    if (
+      !present(question?.entryId, 50) ||
+      questionIds.has(question.entryId) ||
+      !wordIds.has(question.wordId) ||
+      !present(question.prompt) ||
+      question.prompt.split("___").length !== 2 ||
+      /[\u3400-\u9fff]/u.test(question.prompt) ||
+      !present(question.answer, 100) ||
+      !present(question.translation) ||
+      (question.alternatives !== undefined &&
+        (!Array.isArray(question.alternatives) ||
+          question.alternatives.some((text) => !present(text, 100)))) ||
+      (question.source !== undefined &&
+        (!present(question.source?.label) ||
+          !present(question.source.url, 1000) ||
+          !question.source.url.startsWith("https://")))
+    )
+      throw new Error(`请校对看句填空题 ${question?.entryId ?? ""}。`);
+    questionIds.add(question.entryId);
+  }
+  return questions;
 }
 
 export function cibaRecordingKey(entry) {
@@ -78,6 +111,20 @@ export function validateCibaUnit(data, levelId, unit) {
     )
       throw new Error("单元词条的标识、页码或文字无效。");
     ids.add(entry.id);
+    if (
+      entry.ipa !== undefined &&
+      (entry.section !== "word" ||
+        !Array.isArray(entry.ipa) ||
+        !entry.ipa.length ||
+        entry.ipa.some(
+          (part) =>
+            !present(part?.text, 200) ||
+            !/^[a-zæəɛɜɪʊʌɒɑɔθðʃʒŋɡˈˌː. -]+$/u.test(part.text) ||
+            ((entry.ipa.length > 1 || part.sense !== undefined) &&
+              !present(part.sense, 100)),
+        ))
+    )
+      throw new Error(`请校对 ${entry.id} 的英式音标。`);
     const spoken = entry.spoken ?? entry.english;
     if (
       !present(spoken, 100) ||
@@ -101,13 +148,13 @@ export function validateCibaUnit(data, levelId, unit) {
   return data;
 }
 
-export function validateCibaAudio(manifest) {
-  validateAliyunManifest(manifest);
-  if (
-    manifest.version !== 2 ||
-    manifest.voice !== "Luna_v3.1" ||
-    manifest.rate !== 1
-  )
-    throw new Error("词霸音频需要使用 Luna 精品英音，语速为 1。");
-  return manifest;
+export const cibaReviewLevel = "grade7-term1";
+
+/** Retain the printed vocabulary and give each review question its unit-qualified ID. */
+export function cibaReviewEntries(units) {
+  return units.flatMap((unit) =>
+    unit.entries
+      .filter(({ section }) => section === "word")
+      .map((entry) => ({ ...entry, id: `${unit.id}/${entry.id}` })),
+  );
 }

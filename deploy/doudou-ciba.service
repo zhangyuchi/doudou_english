@@ -1,0 +1,24 @@
+[Unit]
+Description=Doudou Ciba practice API
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=doudou-ciba
+StateDirectoryMode=0700
+UMask=0077
+Environment=CIBA_DB=/var/lib/doudou-ciba/practice.sqlite
+Environment=CIBA_CONTENT_ROOT=/srv/doudou-english/current
+Environment=CIBA_ORIGIN=https://162.14.122.181
+Environment=CIBA_PORT=18769
+ExecStart=/opt/doudou-ciba/node /opt/doudou-ciba/current/scripts/ciba-server.mjs
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

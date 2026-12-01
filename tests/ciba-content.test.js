@@ -6,7 +6,38 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { importCibaUnit, verifyCibaAssets } from "../scripts/ciba-content.mjs";
 import { generateAudio } from "../scripts/generate-aliyun-audio.mjs";
-import { cibaRecordingKey } from "../src/ciba-data.js";
+import {
+  cibaRecordingKey,
+  cibaUnitFile,
+  validateCibaUnit,
+} from "../src/ciba-data.js";
+
+test("published Grade 7 term 1 vocabulary has British IPA matched to each sense", async () => {
+  const base = new URL("../public/ciba/", import.meta.url);
+  const catalog = JSON.parse(await readFile(new URL("catalog.json", base)));
+  const level = catalog.levels.find(({ id }) => id === "grade7-term1");
+  const distinctPresent = {};
+  for (const reference of level.units) {
+    const path = new URL(cibaUnitFile(level.id, reference), base);
+    const { entries } = validateCibaUnit(
+      JSON.parse(await readFile(path)),
+      level.id,
+      reference,
+    );
+    for (const entry of entries) {
+      if (entry.section === "word")
+        assert.ok(entry.ipa?.length, `${reference.title}: ${entry.english}`);
+      if (entry.section === "word" && entry.english === "present")
+        distinctPresent[reference.id] = entry.ipa;
+    }
+  }
+  assert.deepEqual(distinctPresent.u01, [
+    { text: "ˈprezənt", sense: "礼物" },
+    { text: "prɪˈzent", sense: "呈现" },
+  ]);
+  assert.deepEqual(distinctPresent.u04, [{ text: "ˈprezənt" }]);
+  assert.deepEqual(distinctPresent.u06, [{ text: "prɪˈzent" }]);
+});
 
 test("importing another unit preserves earlier revisions and requires recorded audio", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "ciba-content-"));

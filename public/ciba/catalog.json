@@ -8,32 +8,33 @@
         {
           "id": "u01",
           "title": "Unit 1",
-          "revision": "537455b34fea2697fd80d40cbe8fd3d176e7817245dd36703e6c67d47e07a69e"
+          "revision": "2d9f6ec81793b8842bbd1167a9fd279148dc63d2114e2d3820d87300e8faf53e",
+          "cloze": true
         },
         {
           "id": "u02",
           "title": "Unit 2",
-          "revision": "6301e4276568eeb53485dc5875b96ffe492295605a20460deefb4863799681e2"
+          "revision": "e3d5b7ecc943ec89e3eae8592a2d06065c3da4301c4b217c4f80775d34fb5c66"
         },
         {
           "id": "u03",
           "title": "Unit 3",
-          "revision": "1507d2eeae95619967178b924ad7ba2477159e4f769321e81347531dac1dc02b"
+          "revision": "96e703135d69520e184dc4191b9e5c86f32c74a25752e5795480872e8f33fa12"
         },
         {
           "id": "u04",
           "title": "Unit 4",
-          "revision": "bc9a8a60c54b84317800757fe350abf1f38c9ad4705a4cac5db43cf5fe88c07e"
+          "revision": "ef3b5b7c26b4105920855076fd6affb695968f558b0d85126f1a51e97cf808da"
         },
         {
           "id": "u05",
           "title": "Unit 5",
-          "revision": "8e2dc95a557b5d54606dc582df38ff9739e65132ca369bb9fd4aabb2361f9db9"
+          "revision": "3164d8ee71419f308bd0e9a2e7726f299cf332bf387cdef24a5e2bfc438b1791"
         },
         {
           "id": "u06",
           "title": "Unit 6",
-          "revision": "6cabeb3e2ac6935306e87a93b377a456e877ba1b54ea9ce3e9fd339b909b4c7e"
+          "revision": "4d419ea8cfb6526b1b0adeb3e4bccf2feb7cab73b659c22d4b82264a32a2ea51"
         }
       ]
     }

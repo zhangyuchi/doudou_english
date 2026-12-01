@@ -33,7 +33,14 @@ function shuffle(items, random) {
   return items;
 }
 
-export function arrangeDailyQuestions(entries, progress, random = Math.random) {
+/** Draw a daily batch. Only term review fills unused quotas from the remaining words. */
+export function arrangeDailyQuestions(
+  entries,
+  progress,
+  random = Math.random,
+  scope,
+  previous,
+) {
   const groups = { stranger: [], learning: [], familiar: [] };
   const meanings = new Set();
   for (const entry of entries) {
@@ -45,11 +52,25 @@ export function arrangeDailyQuestions(entries, progress, random = Math.random) {
     meanings.add(key);
     groups[practiceGroup(progress[entry.id])].push(entry);
   }
-  const selected = [
-    ...shuffle(groups.stranger, random).slice(0, 5),
-    ...shuffle(groups.learning, random).slice(0, 4),
-    ...shuffle(groups.familiar, random).slice(0, 1),
-  ];
+  const review = scope === "review";
+  const quotas = review
+    ? { stranger: 10, learning: 8, familiar: 2 }
+    : { stranger: 5, learning: 4, familiar: 1 };
+  const preferNew = (items) => {
+    shuffle(items, random);
+    if (previous?.size)
+      items.sort(
+        (a, b) => Number(previous.has(a.id)) - Number(previous.has(b.id)),
+      );
+    return items;
+  };
+  const selected = [];
+  for (const [group, quota] of Object.entries(quotas))
+    selected.push(...preferNew(groups[group]).splice(0, quota));
+  if (review && selected.length < 20) {
+    const remaining = Object.values(groups).flat();
+    selected.push(...preferNew(remaining).slice(0, 20 - selected.length));
+  }
   return shuffle(selected, random).map((entry) => {
     const options = shuffle([entry.chinese, ...entry.distractors], random);
     return {

@@ -1,0 +1,1996 @@
+{
+  "version": 1,
+  "levelId": "grade7-term1",
+  "id": "u04",
+  "title": "Unit 4",
+  "entries": [
+    {
+      "id": "w001",
+      "section": "word",
+      "english": "against",
+      "chinese": "违背，与……相反",
+      "page": 13,
+      "distractors": [
+        "窗帘",
+        "台阶",
+        "校徽"
+      ],
+      "ipa": [
+        {
+          "text": "əˈɡenst"
+        }
+      ]
+    },
+    {
+      "id": "w002",
+      "section": "word",
+      "english": "alone",
+      "chinese": "独自；单独",
+      "page": 13,
+      "distractors": [
+        "石碑",
+        "日历",
+        "纸箱"
+      ],
+      "ipa": [
+        {
+          "text": "əˈləʊn"
+        }
+      ]
+    },
+    {
+      "id": "w003",
+      "section": "word",
+      "english": "anything",
+      "chinese": "任何事物",
+      "page": 13,
+      "distractors": [
+        "铅笔盒",
+        "胶布",
+        "指甲"
+      ],
+      "ipa": [
+        {
+          "text": "ˈeniθɪŋ"
+        }
+      ]
+    },
+    {
+      "id": "w004",
+      "section": "word",
+      "english": "balloon",
+      "chinese": "气球",
+      "page": 13,
+      "distractors": [
+        "水桶",
+        "锁扣",
+        "围裙"
+      ],
+      "ipa": [
+        {
+          "text": "bəˈluːn"
+        }
+      ]
+    },
+    {
+      "id": "w005",
+      "section": "word",
+      "english": "become",
+      "chinese": "成为，变成",
+      "page": 13,
+      "distractors": [
+        "锁扣",
+        "钟摆",
+        "门铃"
+      ],
+      "ipa": [
+        {
+          "text": "bɪˈkʌm"
+        }
+      ]
+    },
+    {
+      "id": "w006",
+      "section": "word",
+      "english": "break",
+      "chinese": "休息",
+      "page": 13,
+      "distractors": [
+        "倒出",
+        "归还",
+        "抖落"
+      ],
+      "ipa": [
+        {
+          "text": "breɪk"
+        }
+      ]
+    },
+    {
+      "id": "w007",
+      "section": "word",
+      "english": "bright",
+      "chinese": "明亮地",
+      "page": 13,
+      "distractors": [
+        "依旧",
+        "仍然",
+        "提前"
+      ],
+      "ipa": [
+        {
+          "text": "braɪt"
+        }
+      ]
+    },
+    {
+      "id": "w008",
+      "section": "word",
+      "english": "British",
+      "chinese": "英国的",
+      "page": 13,
+      "distractors": [
+        "酸涩的",
+        "古老的",
+        "潮湿的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈbrɪtɪʃ"
+        }
+      ]
+    },
+    {
+      "id": "w009",
+      "section": "word",
+      "english": "cause",
+      "chinese": "导致，引起",
+      "page": 13,
+      "distractors": [
+        "清点",
+        "抬高",
+        "熨烫"
+      ],
+      "ipa": [
+        {
+          "text": "kɔːz"
+        }
+      ]
+    },
+    {
+      "id": "w010",
+      "section": "word",
+      "english": "celebrate",
+      "chinese": "庆祝",
+      "page": 13,
+      "distractors": [
+        "封住",
+        "刮掉",
+        "放弃"
+      ],
+      "ipa": [
+        {
+          "text": "ˈseləbreɪt"
+        }
+      ]
+    },
+    {
+      "id": "w011",
+      "section": "word",
+      "english": "challenge",
+      "chinese": "挑战",
+      "page": 13,
+      "distractors": [
+        "围栏",
+        "脚印",
+        "护照"
+      ],
+      "ipa": [
+        {
+          "text": "ˈtʃælɪndʒ"
+        }
+      ]
+    },
+    {
+      "id": "w012",
+      "section": "word",
+      "english": "chef",
+      "chinese": "厨师",
+      "page": 13,
+      "distractors": [
+        "日历",
+        "胶布",
+        "电梯"
+      ],
+      "ipa": [
+        {
+          "text": "ʃef"
+        }
+      ]
+    },
+    {
+      "id": "w013",
+      "section": "word",
+      "english": "Christmas",
+      "chinese": "圣诞节(期间)",
+      "page": 13,
+      "distractors": [
+        "校徽",
+        "窗帘",
+        "台阶"
+      ],
+      "ipa": [
+        {
+          "text": "ˈkrɪsməs"
+        }
+      ]
+    },
+    {
+      "id": "w014",
+      "section": "word",
+      "english": "common",
+      "chinese": "常见的，普通的",
+      "page": 13,
+      "distractors": [
+        "宽松的",
+        "凹陷的",
+        "光滑的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈkɒmən"
+        }
+      ]
+    },
+    {
+      "id": "w015",
+      "section": "word",
+      "english": "could",
+      "chinese": "能，会，可以",
+      "page": 13,
+      "distractors": [
+        "月历",
+        "窗帘",
+        "校徽"
+      ],
+      "ipa": [
+        {
+          "text": "kʊd"
+        }
+      ]
+    },
+    {
+      "id": "w016",
+      "section": "word",
+      "english": "create",
+      "chinese": "创造，造成",
+      "page": 13,
+      "distractors": [
+        "引爆",
+        "插入",
+        "掩埋"
+      ],
+      "ipa": [
+        {
+          "text": "kriˈeɪt"
+        }
+      ]
+    },
+    {
+      "id": "w017",
+      "section": "word",
+      "english": "crowded",
+      "chinese": "拥挤的",
+      "page": 13,
+      "distractors": [
+        "平坦的",
+        "清脆的",
+        "古老的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈkraʊdɪd"
+        }
+      ]
+    },
+    {
+      "id": "w018",
+      "section": "word",
+      "english": "cucumber",
+      "chinese": "黄瓜",
+      "page": 13,
+      "distractors": [
+        "蓝莓",
+        "凉拌西兰花",
+        "橙汁"
+      ],
+      "ipa": [
+        {
+          "text": "ˈkjuːkʌmbə"
+        }
+      ]
+    },
+    {
+      "id": "w019",
+      "section": "word",
+      "english": "culture",
+      "chinese": "文化",
+      "page": 13,
+      "distractors": [
+        "围栏",
+        "护照",
+        "锁扣"
+      ],
+      "ipa": [
+        {
+          "text": "ˈkʌltʃə"
+        }
+      ]
+    },
+    {
+      "id": "w020",
+      "section": "word",
+      "english": "decision",
+      "chinese": "决定，抉择",
+      "page": 13,
+      "distractors": [
+        "个人经历",
+        "调查范围",
+        "指定地点"
+      ],
+      "ipa": [
+        {
+          "text": "dɪˈsɪʒən"
+        }
+      ]
+    },
+    {
+      "id": "w021",
+      "section": "word",
+      "english": "dish",
+      "chinese": "菜肴，一道菜",
+      "page": 13,
+      "distractors": [
+        "温度计",
+        "门铃",
+        "键盘"
+      ],
+      "ipa": [
+        {
+          "text": "dɪʃ"
+        }
+      ]
+    },
+    {
+      "id": "w022",
+      "section": "word",
+      "english": "double",
+      "chinese": "成双的，两倍的",
+      "page": 13,
+      "distractors": [
+        "弯曲的",
+        "光滑的",
+        "空荡荡的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈdʌbəl"
+        }
+      ]
+    },
+    {
+      "id": "w023",
+      "section": "word",
+      "english": "dragon",
+      "chinese": "龙",
+      "page": 13,
+      "distractors": [
+        "钟摆",
+        "硬币",
+        "日历"
+      ],
+      "ipa": [
+        {
+          "text": "ˈdræɡən"
+        }
+      ]
+    },
+    {
+      "id": "w024",
+      "section": "word",
+      "english": "dumpling",
+      "chinese": "水饺",
+      "page": 13,
+      "distractors": [
+        "芝麻油",
+        "炖豆腐",
+        "葡萄"
+      ],
+      "ipa": [
+        {
+          "text": "ˈdʌmplɪŋ"
+        }
+      ]
+    },
+    {
+      "id": "w025",
+      "section": "word",
+      "english": "duty",
+      "chinese": "义务，责任",
+      "page": 13,
+      "distractors": [
+        "门铃",
+        "台阶",
+        "地图"
+      ],
+      "ipa": [
+        {
+          "text": "ˈdjuːti"
+        }
+      ]
+    },
+    {
+      "id": "w026",
+      "section": "word",
+      "english": "emergency",
+      "chinese": "紧急情况",
+      "page": 13,
+      "distractors": [
+        "铅笔盒",
+        "月历",
+        "键盘"
+      ],
+      "ipa": [
+        {
+          "text": "ɪˈmɜːdʒənsi"
+        }
+      ]
+    },
+    {
+      "id": "w027",
+      "section": "word",
+      "english": "even",
+      "chinese": "甚至，即使",
+      "page": 13,
+      "distractors": [
+        "信封",
+        "木屑",
+        "齿轮"
+      ],
+      "ipa": [
+        {
+          "text": "ˈiːvən"
+        }
+      ]
+    },
+    {
+      "id": "w028",
+      "section": "word",
+      "english": "festive",
+      "chinese": "欢乐的，欢庆的",
+      "page": 13,
+      "distractors": [
+        "褪色的",
+        "松软的",
+        "空荡荡的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈfestɪv"
+        }
+      ]
+    },
+    {
+      "id": "w029",
+      "section": "word",
+      "english": "fill",
+      "chinese": "（使）充满；装满",
+      "page": 13,
+      "distractors": [
+        "信封",
+        "胶布",
+        "电池"
+      ],
+      "ipa": [
+        {
+          "text": "fɪl"
+        }
+      ]
+    },
+    {
+      "id": "w030",
+      "section": "word",
+      "english": "firework",
+      "chinese": "烟火，烟花",
+      "page": 13,
+      "distractors": [
+        "水壶",
+        "石碑",
+        "护照"
+      ],
+      "ipa": [
+        {
+          "text": "ˈfaɪəwɜːk"
+        }
+      ]
+    },
+    {
+      "id": "w031",
+      "section": "word",
+      "english": "hang",
+      "chinese": "悬挂",
+      "page": 13,
+      "distractors": [
+        "脚印",
+        "齿轮",
+        "电池"
+      ],
+      "ipa": [
+        {
+          "text": "hæŋ"
+        }
+      ]
+    },
+    {
+      "id": "w032",
+      "section": "word",
+      "english": "hate",
+      "chinese": "讨厌，不喜欢",
+      "page": 13,
+      "distractors": [
+        "硬币",
+        "陶罐",
+        "齿轮"
+      ],
+      "ipa": [
+        {
+          "text": "heɪt"
+        }
+      ]
+    },
+    {
+      "id": "w033",
+      "section": "word",
+      "english": "however",
+      "chinese": "然而",
+      "page": 13,
+      "distractors": [
+        "有一点不同",
+        "在一定意义上",
+        "一般来说"
+      ],
+      "ipa": [
+        {
+          "text": "ˌhaʊˈevə"
+        }
+      ]
+    },
+    {
+      "id": "w034",
+      "section": "word",
+      "english": "include",
+      "chinese": "包括，包含",
+      "page": 13,
+      "distractors": [
+        "拆卸",
+        "刮掉",
+        "称重"
+      ],
+      "ipa": [
+        {
+          "text": "ɪnˈkluːd"
+        }
+      ]
+    },
+    {
+      "id": "w035",
+      "section": "word",
+      "english": "joke",
+      "chinese": "说笑话；开玩笑",
+      "page": 13,
+      "distractors": [
+        "称重",
+        "发芽",
+        "辨认方向"
+      ],
+      "ipa": [
+        {
+          "text": "dʒəʊk"
+        }
+      ]
+    },
+    {
+      "id": "w036",
+      "section": "word",
+      "english": "knife",
+      "chinese": "刀",
+      "page": 13,
+      "distractors": [
+        "脚印",
+        "温度计",
+        "护照"
+      ],
+      "ipa": [
+        {
+          "text": "naɪf"
+        }
+      ]
+    },
+    {
+      "id": "w037",
+      "section": "word",
+      "english": "lantern",
+      "chinese": "提灯；灯笼",
+      "page": 13,
+      "distractors": [
+        "温度计",
+        "日历",
+        "门铃"
+      ],
+      "ipa": [
+        {
+          "text": "ˈlæntən"
+        }
+      ]
+    },
+    {
+      "id": "w038",
+      "section": "word",
+      "english": "laugh",
+      "chinese": "发出笑声， (大)笑",
+      "page": 13,
+      "distractors": [
+        "倒出",
+        "抬高",
+        "拒绝"
+      ],
+      "ipa": [
+        {
+          "text": "lɑːf"
+        }
+      ]
+    },
+    {
+      "id": "w039",
+      "section": "word",
+      "english": "laughter",
+      "chinese": "笑；笑声",
+      "page": 14,
+      "distractors": [
+        "护照",
+        "电池",
+        "校徽"
+      ],
+      "ipa": [
+        {
+          "text": "ˈlɑːftə"
+        }
+      ]
+    },
+    {
+      "id": "w040",
+      "section": "word",
+      "english": "meal",
+      "chinese": "一餐；饭",
+      "page": 14,
+      "distractors": [
+        "柠檬水",
+        "橙汁",
+        "烤红薯"
+      ],
+      "ipa": [
+        {
+          "text": "miːl"
+        }
+      ]
+    },
+    {
+      "id": "w041",
+      "section": "word",
+      "english": "mean",
+      "chinese": "意思是，意味着，表示……的意思",
+      "page": 14,
+      "distractors": [
+        "日历",
+        "水桶",
+        "护照"
+      ],
+      "ipa": [
+        {
+          "text": "miːn"
+        }
+      ]
+    },
+    {
+      "id": "w042",
+      "section": "word",
+      "english": "medical",
+      "chinese": "医学的",
+      "page": 13,
+      "distractors": [
+        "光滑的",
+        "弯曲的",
+        "结实的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈmedɪkəl"
+        }
+      ]
+    },
+    {
+      "id": "w043",
+      "section": "word",
+      "english": "midnight",
+      "chinese": "午夜，子夜",
+      "page": 13,
+      "distractors": [
+        "清晨六点整",
+        "明天早晨",
+        "雨停之后"
+      ],
+      "ipa": [
+        {
+          "text": "ˈmɪdnaɪt"
+        }
+      ]
+    },
+    {
+      "id": "w044",
+      "section": "word",
+      "english": "miss",
+      "chinese": "思念，错过",
+      "page": 13,
+      "distractors": [
+        "电池",
+        "硬币",
+        "木屑"
+      ],
+      "ipa": [
+        {
+          "text": "mɪs"
+        }
+      ]
+    },
+    {
+      "id": "w045",
+      "section": "word",
+      "english": "myself",
+      "chinese": "我自己",
+      "page": 13,
+      "distractors": [
+        "键盘",
+        "胶布",
+        "壁炉"
+      ],
+      "ipa": [
+        {
+          "text": "ˌmaɪˈself"
+        }
+      ]
+    },
+    {
+      "id": "w046",
+      "section": "word",
+      "english": "north",
+      "chinese": "北，北方",
+      "page": 13,
+      "distractors": [
+        "围巾",
+        "台阶",
+        "围裙"
+      ],
+      "ipa": [
+        {
+          "text": "nɔːθ"
+        }
+      ]
+    },
+    {
+      "id": "w047",
+      "section": "word",
+      "english": "part",
+      "chinese": "部分",
+      "page": 13,
+      "distractors": [
+        "齿轮",
+        "水桶",
+        "围巾"
+      ],
+      "ipa": [
+        {
+          "text": "pɑːt"
+        }
+      ]
+    },
+    {
+      "id": "w048",
+      "section": "word",
+      "english": "patient",
+      "chinese": "病人，患者",
+      "page": 13,
+      "distractors": [
+        "球赛裁判",
+        "临时司机",
+        "火车驾驶员"
+      ],
+      "ipa": [
+        {
+          "text": "ˈpeɪʃənt"
+        }
+      ]
+    },
+    {
+      "id": "w049",
+      "section": "word",
+      "english": "piece",
+      "chinese": "片；块；段；截",
+      "page": 13,
+      "distractors": [
+        "口哨",
+        "陶罐",
+        "硬币"
+      ],
+      "ipa": [
+        {
+          "text": "piːs"
+        }
+      ]
+    },
+    {
+      "id": "w050",
+      "section": "word",
+      "english": "plastic",
+      "chinese": "塑料制的",
+      "page": 13,
+      "distractors": [
+        "光滑的",
+        "酸涩的",
+        "浅色的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈplæstɪk"
+        }
+      ]
+    },
+    {
+      "id": "w051",
+      "section": "word",
+      "english": "pollution",
+      "chinese": "污染",
+      "page": 13,
+      "distractors": [
+        "胶布",
+        "硬币",
+        "瓷砖"
+      ],
+      "ipa": [
+        {
+          "text": "pəˈluːʃən"
+        }
+      ]
+    },
+    {
+      "id": "w052",
+      "section": "word",
+      "english": "pork",
+      "chinese": "猪肉",
+      "page": 13,
+      "distractors": [
+        "葡萄干",
+        "炖豆腐",
+        "麦片粥"
+      ],
+      "ipa": [
+        {
+          "text": "pɔːk"
+        }
+      ]
+    },
+    {
+      "id": "w053",
+      "section": "word",
+      "english": "post",
+      "chinese": "帖子",
+      "page": 13,
+      "distractors": [
+        "钟摆",
+        "月历",
+        "校徽"
+      ],
+      "ipa": [
+        {
+          "text": "pəʊst"
+        }
+      ]
+    },
+    {
+      "id": "w054",
+      "section": "word",
+      "english": "prefer",
+      "chinese": "更喜欢",
+      "page": 13,
+      "distractors": [
+        "曲别针",
+        "月历",
+        "指甲"
+      ],
+      "ipa": [
+        {
+          "text": "prɪˈfɜː"
+        }
+      ]
+    },
+    {
+      "id": "w055",
+      "section": "word",
+      "english": "present",
+      "chinese": "礼物，赠品",
+      "page": 13,
+      "distractors": [
+        "温度计",
+        "窗帘",
+        "台阶"
+      ],
+      "phonemes": "P R EH1 Z AH0 N T",
+      "ipa": [
+        {
+          "text": "ˈprezənt"
+        }
+      ]
+    },
+    {
+      "id": "w056",
+      "section": "word",
+      "english": "realise",
+      "chinese": "知道，明白，认识到",
+      "page": 13,
+      "distractors": [
+        "木屑",
+        "窗帘",
+        "胶布"
+      ],
+      "ipa": [
+        {
+          "text": "ˈrɪəlaɪz"
+        }
+      ]
+    },
+    {
+      "id": "w057",
+      "section": "word",
+      "english": "regret",
+      "chinese": "后悔",
+      "page": 13,
+      "distractors": [
+        "台阶",
+        "指甲",
+        "围巾"
+      ],
+      "ipa": [
+        {
+          "text": "rɪˈɡret"
+        }
+      ]
+    },
+    {
+      "id": "w058",
+      "section": "word",
+      "english": "reunion",
+      "chinese": "团圆，团聚",
+      "page": 13,
+      "distractors": [
+        "锁扣",
+        "围巾",
+        "日历"
+      ],
+      "ipa": [
+        {
+          "text": "ˌriːˈjuːniən"
+        }
+      ]
+    },
+    {
+      "id": "w059",
+      "section": "word",
+      "english": "riverside",
+      "chinese": "河边，河畔",
+      "page": 13,
+      "distractors": [
+        "曲别针",
+        "围栏",
+        "日历"
+      ],
+      "ipa": [
+        {
+          "text": "ˈrɪvəsaɪd"
+        }
+      ]
+    },
+    {
+      "id": "w060",
+      "section": "word",
+      "english": "round",
+      "chinese": "圆形的",
+      "page": 13,
+      "distractors": [
+        "空荡荡的",
+        "平坦的",
+        "褪色的"
+      ],
+      "ipa": [
+        {
+          "text": "raʊnd"
+        }
+      ]
+    },
+    {
+      "id": "w061",
+      "section": "word",
+      "english": "salty",
+      "chinese": "咸的，含盐的",
+      "page": 13,
+      "distractors": [
+        "模糊的",
+        "危险的",
+        "潮湿的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈsɒlti"
+        }
+      ]
+    },
+    {
+      "id": "w062",
+      "section": "word",
+      "english": "shape",
+      "chinese": "形，形状，外形",
+      "page": 13,
+      "distractors": [
+        "记录方式",
+        "指定地点",
+        "优先级"
+      ],
+      "ipa": [
+        {
+          "text": "ʃeɪp"
+        }
+      ]
+    },
+    {
+      "id": "w063",
+      "section": "word",
+      "english": "shine",
+      "chinese": "发光，发亮",
+      "page": 13,
+      "distractors": [
+        "壁炉",
+        "月历",
+        "电梯"
+      ],
+      "ipa": [
+        {
+          "text": "ʃaɪn"
+        }
+      ]
+    },
+    {
+      "id": "w064",
+      "section": "word",
+      "english": "shocked",
+      "chinese": "震惊的",
+      "page": 13,
+      "distractors": [
+        "粗糙的",
+        "弯曲的",
+        "危险的"
+      ],
+      "ipa": [
+        {
+          "text": "ʃɒkt"
+        }
+      ]
+    },
+    {
+      "id": "w065",
+      "section": "word",
+      "english": "situation",
+      "chinese": "形势，状况",
+      "page": 13,
+      "distractors": [
+        "实验过程",
+        "登记程序",
+        "写作技巧"
+      ],
+      "ipa": [
+        {
+          "text": "ˌsɪtʃuˈeɪʃən"
+        }
+      ]
+    },
+    {
+      "id": "w066",
+      "section": "word",
+      "english": "smell",
+      "chinese": "气味",
+      "page": 13,
+      "distractors": [
+        "钟摆",
+        "台阶",
+        "瓷砖"
+      ],
+      "ipa": [
+        {
+          "text": "smel"
+        }
+      ]
+    },
+    {
+      "id": "w067",
+      "section": "word",
+      "english": "solution",
+      "chinese": "解决方法",
+      "page": 13,
+      "distractors": [
+        "图表说明",
+        "时效性",
+        "成本估算"
+      ],
+      "ipa": [
+        {
+          "text": "səˈluːʃən"
+        }
+      ]
+    },
+    {
+      "id": "w068",
+      "section": "word",
+      "english": "south",
+      "chinese": "南，南方",
+      "page": 13,
+      "distractors": [
+        "台阶",
+        "钟摆",
+        "铅笔盒"
+      ],
+      "ipa": [
+        {
+          "text": "saʊθ"
+        }
+      ]
+    },
+    {
+      "id": "w069",
+      "section": "word",
+      "english": "special",
+      "chinese": "特殊的",
+      "page": 13,
+      "distractors": [
+        "模糊的",
+        "古老的",
+        "结实的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈspeʃəl"
+        }
+      ]
+    },
+    {
+      "id": "w070",
+      "section": "word",
+      "english": "spend",
+      "chinese": "度过，消磨",
+      "page": 13,
+      "distractors": [
+        "键盘",
+        "电梯",
+        "水壶"
+      ],
+      "ipa": [
+        {
+          "text": "spend"
+        }
+      ]
+    },
+    {
+      "id": "w071",
+      "section": "word",
+      "english": "support",
+      "chinese": "支持",
+      "page": 13,
+      "distractors": [
+        "书面承诺",
+        "登记程序",
+        "主题分类"
+      ],
+      "ipa": [
+        {
+          "text": "səˈpɔːt"
+        }
+      ]
+    },
+    {
+      "id": "w072",
+      "section": "word",
+      "english": "sweet",
+      "chinese": "甜的，味甜的",
+      "page": 13,
+      "distractors": [
+        "刺眼的",
+        "光滑的",
+        "古老的"
+      ],
+      "ipa": [
+        {
+          "text": "swiːt"
+        }
+      ]
+    },
+    {
+      "id": "w073",
+      "section": "word",
+      "english": "taste",
+      "chinese": "味道，滋味",
+      "page": 13,
+      "distractors": [
+        "温度计",
+        "水桶",
+        "信封"
+      ],
+      "ipa": [
+        {
+          "text": "teɪst"
+        }
+      ]
+    },
+    {
+      "id": "w074",
+      "section": "word",
+      "english": "thirsty",
+      "chinese": "渴的，口渴的",
+      "page": 13,
+      "distractors": [
+        "陡峭的",
+        "凹陷的",
+        "平坦的"
+      ],
+      "ipa": [
+        {
+          "text": "ˈθɜːsti"
+        }
+      ]
+    },
+    {
+      "id": "w075",
+      "section": "word",
+      "english": "throw",
+      "chinese": "扔",
+      "page": 13,
+      "distractors": [
+        "瓷砖",
+        "门铃",
+        "水桶"
+      ],
+      "ipa": [
+        {
+          "text": "θrəʊ"
+        }
+      ]
+    },
+    {
+      "id": "w076",
+      "section": "word",
+      "english": "treat",
+      "chinese": "请客，款待",
+      "page": 13,
+      "distractors": [
+        "胶布",
+        "地图",
+        "围栏"
+      ],
+      "ipa": [
+        {
+          "text": "triːt"
+        }
+      ]
+    },
+    {
+      "id": "w077",
+      "section": "word",
+      "english": "university",
+      "chinese": "大学",
+      "page": 13,
+      "distractors": [
+        "硬币",
+        "地图",
+        "瓷砖"
+      ],
+      "ipa": [
+        {
+          "text": "ˌjuːnɪˈvɜːsɪti"
+        }
+      ]
+    },
+    {
+      "id": "w078",
+      "section": "word",
+      "english": "unusual",
+      "chinese": "不平常的",
+      "page": 13,
+      "distractors": [
+        "酸涩的",
+        "危险的",
+        "古老的"
+      ],
+      "ipa": [
+        {
+          "text": "ʌnˈjuːʒuəl"
+        }
+      ]
+    },
+    {
+      "id": "w079",
+      "section": "word",
+      "english": "usually",
+      "chinese": "通常地",
+      "page": 13,
+      "distractors": [
+        "恰好",
+        "反过来",
+        "依次"
+      ],
+      "ipa": [
+        {
+          "text": "ˈjuːʒuəli"
+        }
+      ]
+    },
+    {
+      "id": "w080",
+      "section": "word",
+      "english": "waste",
+      "chinese": "浪费",
+      "page": 14,
+      "distractors": [
+        "口哨",
+        "护照",
+        "水壶"
+      ],
+      "ipa": [
+        {
+          "text": "weɪst"
+        }
+      ]
+    },
+    {
+      "id": "w081",
+      "section": "word",
+      "english": "whole",
+      "chinese": "全部的",
+      "page": 14,
+      "distractors": [
+        "合适的",
+        "刺眼的",
+        "宽松的"
+      ],
+      "ipa": [
+        {
+          "text": "həʊl"
+        }
+      ]
+    },
+    {
+      "id": "w082",
+      "section": "word",
+      "english": "wrap",
+      "chinese": "包装",
+      "page": 14,
+      "distractors": [
+        "翻译",
+        "称重",
+        "引爆"
+      ],
+      "ipa": [
+        {
+          "text": "ræp"
+        }
+      ]
+    },
+    {
+      "id": "p001",
+      "section": "phrase",
+      "english": "spend...with sb.",
+      "chinese": "与某人共度",
+      "page": 14,
+      "spoken": "spend time with somebody",
+      "distractors": [
+        "在大雨中迷路",
+        "为周末订车票",
+        "戴好安全帽"
+      ]
+    },
+    {
+      "id": "p002",
+      "section": "phrase",
+      "english": "around the world",
+      "chinese": "全世界",
+      "page": 14,
+      "distractors": [
+        "在大雨中迷路",
+        "沿着小路向北走",
+        "把相框挂在墙上"
+      ]
+    },
+    {
+      "id": "p003",
+      "section": "phrase",
+      "english": "Spring Festival",
+      "chinese": "春节",
+      "page": 14,
+      "distractors": [
+        "清明节",
+        "国庆节",
+        "中元节"
+      ]
+    },
+    {
+      "id": "p004",
+      "section": "phrase",
+      "english": "cook for sb.",
+      "chinese": "为某人做饭",
+      "page": 14,
+      "spoken": "cook for somebody",
+      "distractors": [
+        "番茄炒蛋",
+        "食盐",
+        "凉拌西兰花"
+      ]
+    },
+    {
+      "id": "p005",
+      "section": "phrase",
+      "english": "treat sb. to...",
+      "chinese": "请某人吃",
+      "page": 14,
+      "spoken": "treat somebody to",
+      "distractors": [
+        "把沙子装进袋子",
+        "参加学校合唱团",
+        "把旧电池拆下来"
+      ]
+    },
+    {
+      "id": "p006",
+      "section": "phrase",
+      "english": "time for sth.",
+      "chinese": "到……的时间了",
+      "page": 14,
+      "spoken": "time for something",
+      "distractors": [
+        "回家前锁好窗户",
+        "在冰上慢慢行走",
+        "太厚无法折叠"
+      ]
+    },
+    {
+      "id": "p007",
+      "section": "phrase",
+      "english": "the whole family",
+      "chinese": "全家人",
+      "page": 14,
+      "distractors": [
+        "后来",
+        "仍然",
+        "尤其"
+      ]
+    },
+    {
+      "id": "p008",
+      "section": "phrase",
+      "english": "come to one's help",
+      "chinese": "来帮助某人",
+      "page": 14,
+      "distractors": [
+        "收拾旅行箱",
+        "好久没有下雨了",
+        "熄灭桌上的蜡烛"
+      ]
+    },
+    {
+      "id": "p009",
+      "section": "phrase",
+      "english": "on the phone",
+      "chinese": "在打电话，在通话",
+      "page": 14,
+      "distractors": [
+        "把相框挂在墙上",
+        "在大雨中迷路",
+        "把旧电池拆下来"
+      ]
+    },
+    {
+      "id": "p010",
+      "section": "phrase",
+      "english": "step by step",
+      "chinese": "逐步地，一步步地",
+      "page": 14,
+      "distractors": [
+        "几乎",
+        "最初",
+        "恰好"
+      ]
+    },
+    {
+      "id": "p011",
+      "section": "phrase",
+      "english": "against the law",
+      "chinese": "违法",
+      "page": 14,
+      "distractors": [
+        "寄一份生日邀请函",
+        "熄灭桌上的蜡烛",
+        "在阳台上晒衣服"
+      ]
+    },
+    {
+      "id": "p012",
+      "section": "phrase",
+      "english": "the dining room",
+      "chinese": "餐厅",
+      "page": 14,
+      "distractors": [
+        "炖豆腐",
+        "蓝莓",
+        "麦片粥"
+      ]
+    },
+    {
+      "id": "p013",
+      "section": "phrase",
+      "english": "a pork meatball",
+      "chinese": "猪肉丸",
+      "page": 14,
+      "distractors": [
+        "凉拌西兰花",
+        "玉米粥",
+        "炖豆腐"
+      ]
+    },
+    {
+      "id": "p014",
+      "section": "phrase",
+      "english": "stand for",
+      "chinese": "代表",
+      "page": 14,
+      "distractors": [
+        "把相框挂在墙上",
+        "在冰上慢慢行走",
+        "找回丢失的手套"
+      ]
+    },
+    {
+      "id": "p015",
+      "section": "phrase",
+      "english": "a piece of",
+      "chinese": "一块",
+      "page": 14,
+      "distractors": [
+        "两升水",
+        "六吨",
+        "九万亩"
+      ]
+    },
+    {
+      "id": "p016",
+      "section": "phrase",
+      "english": "put sth. into...",
+      "chinese": "把……放进……",
+      "page": 14,
+      "spoken": "put something into something",
+      "distractors": [
+        "寄一份生日邀请函",
+        "在河边搭一顶帐篷",
+        "回家前锁好窗户"
+      ]
+    },
+    {
+      "id": "p017",
+      "section": "phrase",
+      "english": "feel like",
+      "chinese": "感觉像",
+      "page": 14,
+      "distractors": [
+        "下周去参观邮局",
+        "寄一份生日邀请函",
+        "在山顶合影"
+      ]
+    },
+    {
+      "id": "p018",
+      "section": "phrase",
+      "english": "stay up",
+      "chinese": "熬夜",
+      "page": 14,
+      "distractors": [
+        "好久没有下雨了",
+        "把旧信封扔进回收桶",
+        "找回丢失的手套"
+      ]
+    },
+    {
+      "id": "p019",
+      "section": "phrase",
+      "english": "the Dragon Boat Festival / the Double Fifth Festival",
+      "chinese": "端午节",
+      "page": 14,
+      "spoken": "the Dragon Boat Festival or the Double Fifth Festival",
+      "distractors": [
+        "元宵节",
+        "清明节",
+        "中秋节"
+      ]
+    },
+    {
+      "id": "p020",
+      "section": "phrase",
+      "english": "get to know",
+      "chinese": "了解",
+      "page": 14,
+      "distractors": [
+        "找回丢失的手套",
+        "为长跑做准备",
+        "在山顶合影"
+      ]
+    },
+    {
+      "id": "p021",
+      "section": "phrase",
+      "english": "take place",
+      "chinese": "发生",
+      "page": 14,
+      "distractors": [
+        "找回丢失的手套",
+        "给面包加一点盐",
+        "沿着小路向北走"
+      ]
+    },
+    {
+      "id": "p022",
+      "section": "phrase",
+      "english": "on the fifth day of the fifth lunar month",
+      "chinese": "农历五月初五",
+      "page": 14,
+      "distractors": [
+        "春假第一天",
+        "十分钟以后",
+        "清晨六点整"
+      ]
+    },
+    {
+      "id": "p023",
+      "section": "phrase",
+      "english": "the dragon boat races",
+      "chinese": "龙舟比赛",
+      "page": 14,
+      "distractors": [
+        "班级日程表",
+        "一间化学实验室",
+        "学生志愿服务小组"
+      ]
+    },
+    {
+      "id": "p024",
+      "section": "phrase",
+      "english": "be full of",
+      "chinese": "挤满、充满",
+      "page": 14,
+      "distractors": [
+        "向游客指路",
+        "收拾旅行箱",
+        "把沙子装进袋子"
+      ]
+    },
+    {
+      "id": "p025",
+      "section": "phrase",
+      "english": "in the north of China",
+      "chinese": "在中国的北部",
+      "page": 14,
+      "distractors": [
+        "海岸",
+        "体育馆外",
+        "旧码头"
+      ]
+    },
+    {
+      "id": "p026",
+      "section": "phrase",
+      "english": "be sure to do sth.",
+      "chinese": "务必做某事、一定做某事",
+      "page": 14,
+      "spoken": "be sure to do something",
+      "distractors": [
+        "把相框挂在墙上",
+        "把书还给图书馆",
+        "熄灭桌上的蜡烛"
+      ]
+    },
+    {
+      "id": "p027",
+      "section": "phrase",
+      "english": "a traditional festival",
+      "chinese": "传统节日",
+      "page": 14,
+      "distractors": [
+        "上午的体育课",
+        "家谱上的插图",
+        "比赛后的采访"
+      ]
+    },
+    {
+      "id": "p028",
+      "section": "phrase",
+      "english": "in the west",
+      "chinese": "在西方",
+      "page": 14,
+      "distractors": [
+        "山脚下",
+        "旧码头",
+        "环形广场"
+      ]
+    },
+    {
+      "id": "p029",
+      "section": "phrase",
+      "english": "put up a Christmas tree",
+      "chinese": "竖起一棵圣诞树",
+      "page": 15,
+      "distractors": [
+        "好久没有下雨了",
+        "下周去参观邮局",
+        "在路口右转"
+      ]
+    },
+    {
+      "id": "p030",
+      "section": "phrase",
+      "english": "share a large meal together",
+      "chinese": "共进一顿大餐",
+      "page": 15,
+      "distractors": [
+        "葡萄",
+        "烤红薯",
+        "南瓜汤"
+      ]
+    },
+    {
+      "id": "p031",
+      "section": "phrase",
+      "english": "give each other presents",
+      "chinese": "互相赠送礼物",
+      "page": 15,
+      "distractors": [
+        "帮助同学修自行车",
+        "戴好安全帽",
+        "在山顶合影"
+      ]
+    },
+    {
+      "id": "p032",
+      "section": "phrase",
+      "english": "throw away",
+      "chinese": "扔掉",
+      "page": 15,
+      "distractors": [
+        "在河边搭一顶帐篷",
+        "帮助同学修自行车",
+        "为周末订车票"
+      ]
+    },
+    {
+      "id": "p033",
+      "section": "phrase",
+      "english": "cut down",
+      "chinese": "砍伐",
+      "page": 15,
+      "distractors": [
+        "在山顶合影",
+        "把书还给图书馆",
+        "给面包加一点盐"
+      ]
+    },
+    {
+      "id": "p034",
+      "section": "phrase",
+      "english": "use...as...",
+      "chinese": "把……用作",
+      "page": 15,
+      "spoken": "use something as something",
+      "distractors": [
+        "石碑",
+        "铅笔盒",
+        "水壶"
+      ]
+    },
+    {
+      "id": "p035",
+      "section": "phrase",
+      "english": "agree/disagree with sb.",
+      "chinese": "认同/不认同某人",
+      "page": 15,
+      "spoken": "agree or disagree with somebody",
+      "distractors": [
+        "把书还给图书馆",
+        "给面包加一点盐",
+        "在大雨中迷路"
+      ]
+    },
+    {
+      "id": "p036",
+      "section": "phrase",
+      "english": "family reunion",
+      "chinese": "家庭团聚",
+      "page": 15,
+      "distractors": [
+        "在邮局门口",
+        "街角花店",
+        "远洋渡轮"
+      ]
+    },
+    {
+      "id": "p037",
+      "section": "phrase",
+      "english": "in a bad situation",
+      "chinese": "处境糟糕",
+      "page": 15,
+      "distractors": [
+        "参加学校合唱团",
+        "寄一份生日邀请函",
+        "回家前锁好窗户"
+      ]
+    },
+    {
+      "id": "p038",
+      "section": "phrase",
+      "english": "stand by",
+      "chinese": "待命",
+      "page": 15,
+      "distractors": [
+        "在冰上慢慢行走",
+        "坐在讲台旁边",
+        "沿着小路向北走"
+      ]
+    },
+    {
+      "id": "p039",
+      "section": "phrase",
+      "english": "make the most use of...",
+      "chinese": "充分利用……",
+      "page": 15,
+      "spoken": "make the most use of",
+      "distractors": [
+        "为长跑做准备",
+        "在阳台上晒衣服",
+        "下周去参观邮局"
+      ]
+    },
+    {
+      "id": "p040",
+      "section": "phrase",
+      "english": "be thankful for sth.",
+      "chinese": "为……而心怀感激",
+      "page": 15,
+      "spoken": "be thankful for something",
+      "distractors": [
+        "下周去参观邮局",
+        "画一幅地形图",
+        "坐在讲台旁边"
+      ]
+    },
+    {
+      "id": "p041",
+      "section": "phrase",
+      "english": "give up",
+      "chinese": "放弃",
+      "page": 15,
+      "distractors": [
+        "在路口右转",
+        "画一幅地形图",
+        "找回丢失的手套"
+      ]
+    },
+    {
+      "id": "p042",
+      "section": "phrase",
+      "english": "answer the call of duty",
+      "chinese": "响应责任的召唤",
+      "page": 15,
+      "distractors": [
+        "在河边搭一顶帐篷",
+        "好久没有下雨了",
+        "太厚无法折叠"
+      ]
+    },
+    {
+      "id": "p043",
+      "section": "phrase",
+      "english": "in the heart of sb.",
+      "chinese": "在某人心中",
+      "page": 15,
+      "spoken": "in the heart of somebody",
+      "distractors": [
+        "好久没有下雨了",
+        "把相框挂在墙上",
+        "给植物浇水"
+      ]
+    },
+    {
+      "id": "p044",
+      "section": "phrase",
+      "english": "one of...",
+      "chinese": "……之一",
+      "page": 15,
+      "spoken": "one of",
+      "distractors": [
+        "帮助同学修自行车",
+        "向游客指路",
+        "寄一份生日邀请函"
+      ]
+    },
+    {
+      "id": "p045",
+      "section": "phrase",
+      "english": "millions of",
+      "chinese": "数以百万计的",
+      "page": 15,
+      "distractors": [
+        "八千年",
+        "五十元",
+        "八个星期"
+      ]
+    },
+    {
+      "id": "p046",
+      "section": "phrase",
+      "english": "medical worker",
+      "chinese": "医务工作者",
+      "page": 15,
+      "distractors": [
+        "广播主持人",
+        "维修技工",
+        "法庭书记员"
+      ]
+    },
+    {
+      "id": "p047",
+      "section": "phrase",
+      "english": "with the help of...",
+      "chinese": "在……的帮助下",
+      "page": 15,
+      "spoken": "with the help of",
+      "distractors": [
+        "向游客指路",
+        "在山顶合影",
+        "为周末订车票"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "page": 13,
+      "file": "IMG_20261130_220622.jpg"
+    },
+    {
+      "page": 14,
+      "file": "IMG_20261130_220630.jpg"
+    },
+    {
+      "page": 15,
+      "file": "IMG_20261130_220634.jpg"
+    }
+  ],
+  "revision": "ef3b5b7c26b4105920855076fd6affb695968f558b0d85126f1a51e97cf808da"
+}

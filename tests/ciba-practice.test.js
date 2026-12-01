@@ -108,3 +108,104 @@ test("a unit validates against its catalog revision and preserves display text",
   unit.entries[0].distractors[0] = "时光飞逝";
   assert.throws(() => validateCibaUnit(unit, unit.levelId, reference), /选项/);
 });
+
+const reviewPool = () => [
+  ...entries,
+  ...entries.map((entry) => ({
+    ...entry,
+    id: `u02/${entry.id}`,
+    english: `second ${entry.english}`,
+  })),
+];
+
+test("term review fills a twenty-word batch when all words are new", () => {
+  const questions = arrangeDailyQuestions(
+    reviewPool(),
+    {},
+    () => 0.5,
+    "review",
+  );
+  assert.equal(questions.length, 20);
+  assert.equal(new Set(questions.map(({ entryId }) => entryId)).size, 20);
+  assert.equal(
+    arrangeDailyQuestions(entries, {}, () => 0.5, "review").length,
+    15,
+  );
+});
+
+test("term review takes ten new, eight learning and two familiar items when available", () => {
+  const pool = reviewPool();
+  const progress = Object.fromEntries(
+    pool.slice(12).map(({ id }, index) => [id, index < 10 ? 1 : 3]),
+  );
+  const questions = arrangeDailyQuestions(pool, progress, () => 0.5, "review");
+  const groups = Object.groupBy(questions, ({ entryId }) =>
+    practiceGroup(progress[entryId]),
+  );
+  assert.deepEqual(
+    [groups.stranger?.length, groups.learning?.length, groups.familiar?.length],
+    [10, 8, 2],
+  );
+});
+
+test("unit data accept labelled British IPA and reject malformed transcriptions", () => {
+  const unit = {
+    id: "u01",
+    title: "Unit 1",
+    revision: "a".repeat(64),
+    levelId: "grade7-term1",
+    version: 1,
+    entries: [
+      {
+        id: "w001",
+        section: "word",
+        english: "present",
+        chinese: "礼物；呈现",
+        page: 3,
+        distractors: ["迟到", "等待", "提前"],
+        ipa: [
+          { text: "ˈprezənt", sense: "礼物" },
+          { text: "prɪˈzent", sense: "呈现" },
+        ],
+      },
+    ],
+  };
+  assert.equal(validateCibaUnit(unit, unit.levelId, unit), unit);
+  unit.entries[0].ipa[0].text = "<script>";
+  assert.throws(() => validateCibaUnit(unit, unit.levelId, unit), /音标/);
+});
+
+test("another batch prefers unused words in each group and in term review top-up", () => {
+  const previous = new Set(entries.slice(0, 5).map(({ id }) => id));
+  const progress = Object.fromEntries(
+    entries.slice(0, 3).map(({ id }) => [id, 1]),
+  );
+  const unit = arrangeDailyQuestions(
+    entries,
+    progress,
+    () => 0.5,
+    "u01",
+    previous,
+  );
+  assert.equal(unit.length, 8);
+  assert.equal(
+    unit.filter(
+      ({ entryId }) => progress[entryId] === undefined && previous.has(entryId),
+    ).length,
+    0,
+  );
+  const pool = reviewPool();
+  const firstReview = new Set(pool.slice(0, 8).map(({ id }) => id));
+  const review = arrangeDailyQuestions(
+    pool,
+    {},
+    () => 0.5,
+    "review",
+    firstReview,
+  );
+  assert.equal(review.length, 20);
+  assert.equal(
+    review.filter(({ entryId }) => firstReview.has(entryId)).length,
+    0,
+  );
+});

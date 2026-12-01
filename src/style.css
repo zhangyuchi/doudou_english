@@ -209,6 +209,11 @@ a {
   border-top: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
+.ciba-phonetic {
+  margin-top: 3px;
+  color: #645241;
+  font-family: "Noto Sans", "DejaVu Sans", "Segoe UI", sans-serif;
+}
 .ciba-action {
   min-height: 44px;
   border-radius: 9px;
@@ -216,10 +221,30 @@ a {
   background: var(--green);
   color: #fffefb;
 }
+.ciba-next-batch {
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  background: #fffefb;
+  color: var(--green);
+}
 .ciba-question {
   font-size: clamp(22px, 4vw, 32px);
   font-weight: 650;
   overflow-wrap: anywhere;
+}
+.ciba-cloze-link {
+  margin-inline-end: 16px;
+}
+.ciba-cloze-input {
+  box-sizing: border-box;
+  width: min(100%, 8em);
+  min-height: 44px;
+  padding: 3px 8px;
+  border: 1px solid #829b8b;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
 }
 .ciba-options {
   display: grid;

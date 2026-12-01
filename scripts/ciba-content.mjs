@@ -4,13 +4,14 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import {
+  cibaClozeFile,
   cibaRecordingKey,
   cibaUnitFile,
-  validateCibaAudio,
   validateCibaCatalog,
+  validateCibaCloze,
   validateCibaUnit,
 } from "../src/ciba-data.js";
-import { premiumModel } from "../src/aliyun-audio.js";
+import { premiumModel, validateCibaAudio } from "../src/aliyun-audio.js";
 import {
   atomicWrite,
   generateAudio,
@@ -64,6 +65,8 @@ export async function importCibaUnit(input, root, execute) {
       );
       const previous = catalog.levels.find((item) => item.id === levelId);
       if (previous) {
+        if (previous.units.find((item) => item.id === id)?.cloze)
+          reference.cloze = true;
         previous.label = levelLabel;
         previous.units = [
           ...previous.units.filter((item) => item.id !== id),
@@ -107,6 +110,11 @@ async function loadWords(root, optional) {
       const { revision, ...body } = content;
       if (digest(JSON.stringify(body)) !== revision)
         throw new Error(`单元内容与修订号不匹配：${level.label} ${unit.title}`);
+      if (unit.cloze)
+        validateCibaCloze(
+          await readJson(join(directory, cibaClozeFile(level.id, unit))),
+          content.entries,
+        );
       units++;
       entries += content.entries.length;
       for (const entry of content.entries) {

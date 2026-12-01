@@ -11,9 +11,9 @@ import {
   aliyunVoices,
   premiumVoices,
   premiumModel,
-  pronunciationWord,
   validateAliyunManifest,
 } from "../src/aliyun-audio.js";
+import { pronunciationWord } from "../src/audio.js";
 
 const projectRoot = fileURLToPath(new URL("../", import.meta.url));
 const defaultOutput = join(projectRoot, "public/audio/aliyun");

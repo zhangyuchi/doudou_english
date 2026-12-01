@@ -72,6 +72,61 @@ test("opening practice shows progress while word-list assets are pending", async
   await expect(page.getByRole("region", { name: "练习区" })).toBeVisible();
 });
 
+test("词霸 sentence cloze shows only English before submission and resumes after reload", async ({
+  page,
+}) => {
+  const { createCibaServer } = await import("../scripts/ciba-server.mjs");
+  const { createServer: createViteServer } = await import("vite");
+  const server = createCibaServer({
+    databasePath: ":memory:",
+    contentRoot: "public",
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const oldPort = process.env.CIBA_PORT;
+  let web;
+  try {
+    process.env.CIBA_PORT = String(server.address().port);
+    web = await createViteServer({
+      server: { host: "127.0.0.1", port: 0, hmr: false },
+    });
+    await web.listen();
+    await page.goto(
+      new URL("?list=ciba#grade7-term1/u01", web.resolvedUrls.local[0]).href,
+    );
+    await page.getByRole("link", { name: "看句填空" }).click();
+    await expect(page.getByText("第 1 / 8 题")).toBeVisible();
+    await expect(
+      page.getByText(/People think this school is new/),
+    ).toBeVisible();
+    await expect(page.getByText(/二十年前|参考答案|第 45 题/)).toHaveCount(0);
+
+    await page.getByRole("textbox", { name: "填写英文答案" }).fill(" FACT ");
+    await page.getByRole("button", { name: "提交答案" }).click();
+    await expect(page.getByText("回答正确")).toBeVisible();
+    await expect(page.getByText(/二十年前/)).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: /第 45 题（考点改编）/ }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "下一题" }).click();
+    await expect(page.getByText("第 2 / 8 题")).toBeVisible();
+    await expect(page.getByText(/第 48 题|礼貌的做法/)).toHaveCount(0);
+
+    await page.reload();
+    await expect(page.getByText("第 2 / 8 题")).toBeVisible();
+    await page.getByRole("textbox", { name: "填写英文答案" }).fill("timetable");
+    await page.getByRole("button", { name: "提交答案" }).click();
+    await expect(page.getByText("参考答案 · polite")).toBeVisible();
+    await expect(page.getByText(/礼貌的做法/)).toBeVisible();
+    await page.getByRole("link", { name: "返回单元词表" }).click();
+    await expect(page.getByRole("link", { name: "看句填空" })).toBeVisible();
+  } finally {
+    if (oldPort === undefined) delete process.env.CIBA_PORT;
+    else process.env.CIBA_PORT = oldPort;
+    await web?.close();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
 test("词霸 selects a unit and asks one translation after three completed plays", async ({
   page,
 }) => {
@@ -892,4 +947,237 @@ test("premium publication switches voice without losing same-list mistakes and s
   await expect(page.locator("#source-title")).toHaveText("精品测试");
   await expect(page.locator("#voice-help")).toContainText("精品英音覆盖 1 / 1");
   await expect(page.locator("#mistakes-count")).toHaveText("1");
+});
+
+test("词霸 term review draws twenty vocabulary entries from all displayed units", async ({
+  page,
+}) => {
+  const revision = "e".repeat(64);
+  const units = [1, 2].map((number) => ({
+    id: `u0${number}`,
+    title: `Unit ${number}`,
+    revision,
+  }));
+  const levelId = "grade7-term1";
+  const content = units.map((unit, unitIndex) => ({
+    ...unit,
+    version: 1,
+    levelId,
+    entries: [
+      ...Array.from("abcdefghij", (letter, index) => ({
+        id: `w${String(index + 1).padStart(3, "0")}`,
+        section: "word",
+        english: `${unitIndex ? "beta" : "alpha"} ${letter}`,
+        chinese: `释义 ${unitIndex} ${index}`,
+        page: 3,
+        distractors: ["干扰甲", "干扰乙", "干扰丙"],
+        ...(index === 0 ? { ipa: [{ text: "ˈælfə" }] } : {}),
+      })),
+      {
+        id: "p001",
+        section: "phrase",
+        english: "take care",
+        chinese: "保重",
+        distractors: ["出发", "拒绝", "抵达"],
+        page: 3,
+      },
+    ],
+  }));
+  await page.route("**/ciba/catalog.json", (route) =>
+    route.fulfill({
+      json: { version: 1, levels: [{ id: levelId, label: "初一上", units }] },
+    }),
+  );
+  for (const unit of content)
+    await page.route(
+      `**/ciba/${levelId}/${unit.id}.${revision}.json`,
+      (route) => route.fulfill({ json: unit }),
+    );
+  const recordings = [
+    ...new Set(
+      content.flatMap((unit) => unit.entries.map((entry) => entry.english)),
+    ),
+  ];
+  await page.route("**/audio/ciba/manifest.json", (route) =>
+    route.fulfill({
+      json: {
+        version: 2,
+        model: "qwen-audio-3.1-tts-flash",
+        voice: "Luna_v3.1",
+        rate: 1,
+        sampleRate: 24000,
+        entries: recordings.map((english, index) => ({
+          english,
+          file: `${String(index + 1).padStart(64, "0")}.wav`,
+          sha256: "a".repeat(64),
+          bytes: 100,
+        })),
+      },
+    }),
+  );
+  await page.route("**/audio/ciba/*.wav", (route) =>
+    route.fulfill({ body: "audio" }),
+  );
+  await page.addInitScript(() => {
+    window.AudioContext = class {
+      resume() {
+        return Promise.resolve();
+      }
+      decodeAudioData() {
+        return Promise.resolve({});
+      }
+      createBufferSource() {
+        return {
+          connect() {},
+          disconnect() {},
+          stop() {},
+          start() {
+            queueMicrotask(() => this.onended?.());
+          },
+        };
+      }
+    };
+  });
+  await page.goto("/?list=ciba#grade7-term1");
+  await page.getByRole("link", { name: "Unit 1" }).click();
+  await expect(page.getByText("/ˈælfə/", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "每日练习" }).click();
+  await expect(
+    page.getByRole("heading", { name: "第 1 / 5 题" }),
+  ).toBeVisible();
+  for (let answered = 1; answered <= 5; answered++) {
+    await page.getByRole("radio").first().check();
+    await page.getByRole("button", { name: "提交答案" }).click();
+    await page
+      .getByRole("button", { name: answered < 5 ? "下一词" : "查看结果" })
+      .click();
+  }
+  await expect(
+    page.getByRole("heading", { name: "本批练习已完成" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "下一批题" })).toBeEnabled();
+  await page.getByRole("link", { name: "返回单元选择" }).click();
+
+  await page.getByRole("link", { name: "总复习" }).click();
+  await page.getByRole("button", { name: "开始总复习" }).click();
+  await expect(
+    page.getByRole("heading", { name: "第 1 / 20 题" }),
+  ).toBeVisible();
+  await expect(page.getByRole("radio")).toHaveCount(4);
+  const batches = await page.evaluate(async () => {
+    const { openCibaStore, startCibaPractice } = await import(
+      "/src/ciba-store.js"
+    );
+    const store = await openCibaStore();
+    try {
+      return await Promise.all(
+        ["u01", "review"].map((id) =>
+          startCibaPractice(store, ["grade7-term1", id], []),
+        ),
+      );
+    } finally {
+      store.close();
+    }
+  });
+  expect(batches[0].questions).toHaveLength(5);
+  expect(
+    new Set(batches[1].questions.map(({ entryId }) => entryId)),
+  ).toHaveProperty("size", 20);
+  expect(batches[1].questions.map(({ english }) => english).sort()).toEqual(
+    recordings.filter((english) => english !== "take care").sort(),
+  );
+  const first = batches[1].questions[0];
+  await page.getByRole("radio", { name: first.chinese, exact: true }).check();
+  await page.getByRole("button", { name: "提交答案" }).click();
+  await expect(page.getByText("回答正确")).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "开始总复习" }).click();
+  await expect(
+    page.getByRole("heading", { name: "第 2 / 20 题" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "下一批题" }).click();
+  await expect(
+    page.getByRole("heading", { name: "第 1 / 20 题" }),
+  ).toBeVisible();
+  await page.reload();
+  await page.getByRole("button", { name: "开始总复习" }).click();
+  await expect(
+    page.getByRole("heading", { name: "第 1 / 20 题" }),
+  ).toBeVisible();
+});
+
+test("词霸 concurrent next batches retain prior answers and reject stale submissions", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const result = await page.evaluate(async () => {
+    const {
+      openCibaStore,
+      startCibaPractice,
+      nextCibaBatch,
+      submitCibaAnswer,
+    } = await import("/src/ciba-store.js");
+    const connections = await Promise.all([openCibaStore(), openCibaStore()]);
+    const [firstTab, secondTab] = connections;
+    const scope = ["grade7-term1", "u01"];
+    const entries = [
+      {
+        id: "w001",
+        english: "one",
+        chinese: "一",
+        distractors: ["二", "三", "四"],
+      },
+    ];
+    const read = (store, key) =>
+      new Promise((resolve, reject) => {
+        const request = firstTab.transaction(store).objectStore(store).get(key);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    try {
+      const first = await startCibaPractice(firstTab, scope, entries);
+      const grade = (database, batch) => {
+        const question = batch.questions[0];
+        return submitCibaAnswer(
+          database,
+          scope,
+          batch.day,
+          question.entryId,
+          question.correctIndex,
+          batch.round,
+        );
+      };
+      await grade(firstTab, first);
+      const rounds = await Promise.all(
+        connections.map((database) =>
+          nextCibaBatch(database, scope, entries, first),
+        ),
+      );
+      const staleError = await grade(secondTab, first).then(
+        () => null,
+        (error) => error.message,
+      );
+      const next = await startCibaPractice(firstTab, scope, []);
+      const firstAnswers = (await read("batches", [...scope, first.day]))
+        .answers;
+      const nextAnswers = (await grade(secondTab, next)).answers;
+      return {
+        rounds,
+        next,
+        firstAnswers,
+        nextAnswers,
+        staleError,
+        progress: await read("progress", scope),
+      };
+    } finally {
+      for (const database of connections) database.close();
+    }
+  });
+  expect(result.rounds).toEqual([result.next, result.next]);
+  expect(result.next.round).toBe(1);
+  expect(result.next.answers).toEqual([]);
+  expect(result.staleError).toContain("批次已更新");
+  expect(result.firstAnswers).toHaveLength(1);
+  expect(result.nextAnswers).toHaveLength(1);
+  expect(result.progress).toEqual({ w001: 2 });
 });

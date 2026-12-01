@@ -11,6 +11,7 @@
     "ciba:import": "node scripts/ciba-content.mjs import",
     "ciba:audio": "node --env-file-if-exists=.env.local scripts/ciba-content.mjs audio",
     "ciba:check": "node scripts/ciba-content.mjs check",
+    "ciba:serve": "node scripts/ciba-server.mjs",
     "import:aliyun": "node --env-file-if-exists=.env.local scripts/import-aliyun-list.mjs",
     "dev": "vite",
     "build": "vite build",

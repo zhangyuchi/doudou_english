@@ -1,0 +1,72 @@
+[
+  {
+    "entryId": "c01",
+    "wordId": "w011",
+    "prompt": "People think this school is new, but in ___ it opened twenty years ago.",
+    "answer": "fact",
+    "translation": "大家以为这是所新学校，但事实上它二十年前就开办了。",
+    "source": {
+      "label": "北京师大附中 2024—2025 学年初一上期中第 45 题（考点改编）",
+      "url": "https://cdn.zizzs.com/17324565719082024%E5%8C%97%E4%BA%AC%E5%8C%97%E5%B8%88%E5%A4%A7%E9%99%84%E4%B8%AD%E5%88%9D%E4%B8%80%EF%BC%88%E4%B8%8A%EF%BC%89%E6%9C%9F%E4%B8%AD%E8%8B%B1%E8%AF%AD%E8%AF%95%E9%A2%98.pdf#page=11"
+    }
+  },
+  {
+    "entryId": "c02",
+    "wordId": "w028",
+    "prompt": "It's rude to shout out an answer. It's ___ to put up your hand and wait for your teacher to call on you.",
+    "answer": "polite",
+    "alternatives": ["respectful", "courteous"],
+    "translation": "抢着大声说出答案不礼貌。先举手，等老师点到你再回答，是有礼貌的做法。",
+    "source": {
+      "label": "北京师大附中 2024—2025 学年初一上期中第 48 题（考点改编）",
+      "url": "https://cdn.zizzs.com/17324565719082024%E5%8C%97%E4%BA%AC%E5%8C%97%E5%B8%88%E5%A4%A7%E9%99%84%E4%B8%AD%E5%88%9D%E4%B8%80%EF%BC%88%E4%B8%8A%EF%BC%89%E6%9C%9F%E4%B8%AD%E8%8B%B1%E8%AF%AD%E8%AF%95%E9%A2%98.pdf#page=11"
+    }
+  },
+  {
+    "entryId": "c03",
+    "wordId": "w001",
+    "prompt": "I don't know how to make new friends. Could you give me a piece of ___?",
+    "answer": "advice",
+    "translation": "我不知道怎么交新朋友。你能给我一条建议吗？"
+  },
+  {
+    "entryId": "c04",
+    "wordId": "p001",
+    "prompt": "Get a pen and ___ my new phone number before you forget it.",
+    "answer": "write down",
+    "alternatives": ["write", "note down", "jot down"],
+    "translation": "拿支笔，在忘记之前把我的新电话号码记下来。"
+  },
+  {
+    "entryId": "c05",
+    "wordId": "w044",
+    "prompt": "‘What does PE ___?’ ‘It’s short for physical education.’",
+    "answer": "stand for",
+    "alternatives": ["mean"],
+    "translation": "“PE 代表什么？”“它是 physical education（体育）的缩写。”"
+  },
+  {
+    "entryId": "c06",
+    "wordId": "p018",
+    "prompt": "Everyone can ___ when learning a new language. The important thing is to learn from them.",
+    "answer": "make mistakes",
+    "alternatives": ["make errors"],
+    "translation": "学习一门新语言时，每个人都可能犯错。重要的是从错误中学习。"
+  },
+  {
+    "entryId": "c07",
+    "wordId": "w053",
+    "prompt": "The train ___ tells us when the next train to London leaves.",
+    "answer": "timetable",
+    "alternatives": ["schedule"],
+    "translation": "火车时刻表告诉我们，下一班开往伦敦的列车什么时候出发。"
+  },
+  {
+    "entryId": "c08",
+    "wordId": "p038",
+    "prompt": "If you don't know what a word means, you can ___ the word in a dictionary.",
+    "answer": "look up",
+    "alternatives": ["check"],
+    "translation": "如果你不知道这个词是什么意思，就用词典查一下。"
+  }
+]

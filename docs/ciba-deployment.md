@@ -52,6 +52,7 @@ test -s "$ciba_stage/aliyun/active-list.json" &&
 2. 先整理素材清单，再按印刷页码、单元、词汇序号和短语顺序转录。每单元核对词汇与短语的数量、双栏续排和来源页。印刷页 18 当前为推定，核对内容归属并记录原图文件名后，再登记单元为可发布。
 3. 为每条使用教材释义作正确选项，生成并校对另外三个干扰项。确认候选项互异且只有一个合理答案。保留单词或完整词组的英文显示文本，并校对可能含缩写的朗读文本。
 4. 将校对结果整理成一份单元 JSON。下面用初一上新增 Unit 7 的演示词条说明格式。用实际教材词条替换 `entries` 全部内容。`page` 为原书页码。重点短语使用 `section: "phrase"` 和 `p001` 等 ID。朗读文本与显示文本有别时添加 `spoken`。同形异音的单个英文词可以用 `phonemes` 指定 CMU 音标，例如名词 `present` 的 `P R EH1 Z AH0 N T`。可加 `sources` 保存原图文件名和推定页码标记。修订已有单元时使用原 `levelId`、单元 ID 和原有词条 ID，保留该单元所有应继续发布的条目。
+5. 给「词汇」栏的每条记录填写校对后的英式 `ipa`。`text` 只写音标，页面会添加斜线。一个词条有多个释义且读音不同时，为每种读音写一项，并用 `sense` 标注对应的教材释义。音标只用于展示，录音合成仍由 `spoken` 和 `phonemes` 控制。初一上总复习会纳入同年级学期内新增单元的词汇。 [英式音标来源与许可](../public/ciba/ipa-source.txt)
 
 ```json
 {
@@ -66,6 +67,7 @@ test -s "$ciba_stage/aliyun/active-list.json" &&
       "english": "bamboo",
       "chinese": "竹子",
       "page": 22,
+      "ipa": [{ "text": "bæmˈbuː" }],
       "distractors": ["芦苇", "柳树", "松树"]
     }
   ]
@@ -145,3 +147,42 @@ npm run deploy -- --list
 在隔离目录使用 Unit 1、Unit 2 各 6 个已有 Luna 录音的词条，依次执行单元导入、音频复用、构建、模拟 SSH 发布和回滚。通过 `/english-dictation/` 实际播放并提交 Unit 1 首题。增补后 Unit 2 可见，Unit 1 继续第 2 题，浏览器里原来的题序和答案一致，外研社三个清单的文件内容一致。回滚后单元恢复到上一版，原来的浏览器学习记录可继续读取。
 
 这次演练覆盖已有录音的增量部署链路。初一上六个完整单元的生产首发仍需补齐精品录音，并按第 4 步验收。
+
+## 服务端练习进度
+
+词霸当前使用服务端身份 `doudou`。现有站点登录门禁保护静态页面和练习 API，所有已通过门禁的浏览器共用这一身份。题目、答案和熟练度由 API 写入 SQLite。数据库 `/var/lib/doudou-ciba/practice.sqlite` 位于静态发布目录之外。
+
+### 维护环境
+
+在两个终端分别启动 `npm run ciba:serve` 和 `npm run dev`。默认 API 监听 `127.0.0.1:18769`，Vite 代理 `/api/ciba/`，数据库写入 Git 忽略的 `.data/ciba.sqlite`。测试或临时运行可设置 `CIBA_DB`、`CIBA_CONTENT_ROOT` 和 `CIBA_PORT`。使用不同的数据库文件隔离验证数据。
+
+### 首次安装或更新 API
+
+1. 将通过发布方校验的 Linux x64 Node 22 运行时安装为 `/opt/doudou-ciba/node`。首发使用经 SHA-256 校验的 `v22.23.5`，无需安装 npm 依赖。 [Node.js 发布文件](https://nodejs.org/dist/v22.23.5/)
+2. 将 `scripts/ciba-server.mjs` 和 `src/audio.js`、`src/ciba-data.js`、`src/ciba-practice.js`、`src/ciba-session.js` 按原目录放入 `/opt/doudou-ciba/releases/<API版本>/`，在同级放置内容为 `{"type":"module"}` 的 `package.json`。完整准备并核验后，将 `/opt/doudou-ciba/current` 指向该版本。保持运行时及应用代码由 root 管理。
+3. 安装仓库中的 systemd 配置，执行 `sudo systemctl daemon-reload` 和 `sudo systemctl enable --now doudou-ciba.service`。更新 API 代码后执行 `sudo systemctl restart doudou-ciba.service`。核对本机状态和监听地址。 [systemd 服务文件](../deploy/doudou-ciba.service)
+4. 将 Nginx 片段安装到 `/etc/nginx/snippets/ciba-api.conf`，在现有 `doudou-english` 的 HTTPS `server` 内加入 `include /etc/nginx/snippets/ciba-api.conf;`。变更前备份原配置，执行 `sudo nginx -t` 通过后才 reload。确认未登录的 API 请求仍跳转登录。 [Nginx 片段](../deploy/ciba-api.nginx.conf)
+5. 按上文发布静态内容，再核对 API 的 `contentRelease` 与 `CURRENT` 一致。以后只增补词表或音频时按原步骤发布静态内容，API 随 `current` 读取题库。
+
+首次发布看句填空时先完成 API 更新。新增单元的填空题写入 `public/ciba/<年级学期>/<单元>.cloze.json`，在目录对应单元上设置 `"cloze": true`。题目用 `wordId` 对应单元词条，题干只放一个 `___`。改编题填写来源和题号。运行 `npm run ciba:check` 核对目录及题库，再使用隔离数据库验证提交前后的页面反馈和续练。
+
+```bash
+ssh qqvps-cd 'systemctl is-active doudou-ciba.service && curl -fsS http://127.0.0.1:18769/api/ciba/status'
+npm run deploy -- --list
+```
+
+### 验证与备份
+
+用另一个浏览器打开同一个单元，确认题序与作答位置一致。用隔离数据库进行运维测试，避免给学生留下试验题和成绩。
+
+数据库备份使用 SQLite 的一致性备份接口，例如用系统 Python 的 `sqlite3.Connection.backup()` 读原库并写入专用备份文件。主库使用 WAL，备份应包含已提交状态。应用及静态内容回滚使用各自的前一发布版本，保留数据库。回滚到支持服务端保存以前的纯静态版本时，该页面只能读取浏览器旧记录。恢复支持服务端保存的版本后可继续读取原服务器数据。
+
+### 首发记录
+
+- `qqvps-cd` 的 API 版本为 `api-20261201T065732Z-dbcb87f9`，静态版本为 `20261201T065817697Z-3f7be63e`。`doudou-ciba.service` 已启用并监听 `127.0.0.1:18769`，API 报告的 `contentRelease` 与静态版本一致。上一静态版本 `20261201T054000372Z-6f03a40d` 是浏览器保存版本。
+- 线上 HTTPS 的未登录 API 读取和写入均返回登录跳转。服务器以实际发布的词库和独立 SQLite 验证了 20 题总复习、判分、重启续练和下一批。发布核验未向正式用户写入试验题或成绩。
+- 使用生产构建、真实音频、Chromium 与桌面 WebKit 验证跨浏览器续练、服务重启和换批。实体 iPad 登录后的练习留待实机验收。
+
+### 移除旧浏览器进度导入
+
+API `api-20261201T070433Z-afa18ed3` 和静态版本 `20261201T070655361Z-c2d95b56` 已发布。旧导入接口返回 404，SQLite 文件跨发布保持同一文件。以带旧浏览器记录的 Chromium 和独立 WebKit 验证，两边均从服务器读取相同批次，并在答题和重启后恢复进度。

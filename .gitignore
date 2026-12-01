@@ -11,3 +11,4 @@ deploy.config.local*.json
 !.env.example
 public/audio/aliyun/
 public/audio/ciba/
+.data/

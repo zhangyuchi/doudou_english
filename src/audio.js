@@ -3,6 +3,18 @@ export function normalizeWord(text) {
   return text.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, " ");
 }
 
+/** Limit phoneme overrides to one plain English word and CMU symbols. */
+export function pronunciationWord({ english, spoken, phonemes }) {
+  const word = normalizeWord(spoken ?? english);
+  if (
+    !/^[a-z]+$/.test(word) ||
+    typeof phonemes !== "string" ||
+    !/^[A-Z]{1,2}[012]?(?: [A-Z]{1,2}[012]?){0,14}$/.test(phonemes)
+  )
+    throw new Error("英文音标配置无效，请使用单个单词与 CMU 音标。");
+  return word;
+}
+
 export const bundledVoice = {
   lang: "en-GB",
   voiceURI: "bundled-en-GB",
