@@ -213,6 +213,8 @@ async function main() {
   const index = await lstat(join(dist, "index.html"));
   if (!index.isFile() || !index.size)
     throw new Error("构建产物缺少有效 index.html。");
+  const { verifyCibaAssets } = await import("./ciba-content.mjs");
+  await verifyCibaAssets(dist, true);
   const temp = await mkdtemp(join(tmpdir(), "doudou-deploy-"));
   try {
     const archive = join(temp, "site.tar.gz");

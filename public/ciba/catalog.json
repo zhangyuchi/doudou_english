@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "id": "grade7-term1",
+      "label": "初一上",
+      "units": [
+        {
+          "id": "u01",
+          "title": "Unit 1",
+          "revision": "537455b34fea2697fd80d40cbe8fd3d176e7817245dd36703e6c67d47e07a69e"
+        },
+        {
+          "id": "u02",
+          "title": "Unit 2",
+          "revision": "6301e4276568eeb53485dc5875b96ffe492295605a20460deefb4863799681e2"
+        },
+        {
+          "id": "u03",
+          "title": "Unit 3",
+          "revision": "1507d2eeae95619967178b924ad7ba2477159e4f769321e81347531dac1dc02b"
+        },
+        {
+          "id": "u04",
+          "title": "Unit 4",
+          "revision": "bc9a8a60c54b84317800757fe350abf1f38c9ad4705a4cac5db43cf5fe88c07e"
+        },
+        {
+          "id": "u05",
+          "title": "Unit 5",
+          "revision": "8e2dc95a557b5d54606dc582df38ff9739e65132ca369bb9fd4aabb2361f9db9"
+        },
+        {
+          "id": "u06",
+          "title": "Unit 6",
+          "revision": "6cabeb3e2ac6935306e87a93b377a456e877ba1b54ea9ce3e9fd339b909b4c7e"
+        }
+      ]
+    }
+  ]
+}

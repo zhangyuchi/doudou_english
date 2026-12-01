@@ -11,6 +11,7 @@ import {
   aliyunVoices,
   premiumVoices,
   premiumModel,
+  pronunciationWord,
   validateAliyunManifest,
 } from "../src/aliyun-audio.js";
 
@@ -114,7 +115,7 @@ export function createTokenProvider({
 }
 
 /** Reject non-audio and truncated PCM files before they can become resumable successes. */
-function validateWav(bytes) {
+export function validateWav(bytes) {
   if (
     bytes.length <= 44 ||
     bytes.toString("ascii", 0, 4) !== "RIFF" ||
@@ -194,6 +195,7 @@ async function loadManifest(directory, configuration) {
  */
 async function downloadPremiumAudio({
   word,
+  ssml,
   configuration,
   env,
   fetcher,
@@ -213,7 +215,8 @@ async function downloadPremiumAudio({
       body: JSON.stringify({
         model: configuration.model,
         input: {
-          text: word,
+          text: ssml ?? word,
+          ...(ssml ? { enable_ssml: true } : {}),
           voice: configuration.voice,
           format: "wav",
           sample_rate: configuration.sampleRate,
@@ -305,7 +308,7 @@ async function reusable(entry, directory, filename) {
 }
 
 /** Publish one complete file by rename; failures never leave a truncated final filename. */
-async function atomicWrite(path, data) {
+export async function atomicWrite(path, data) {
   const temporary = `${path}.${randomUUID()}.tmp`;
   try {
     await writeFile(temporary, data, { flag: "wx" });
@@ -322,6 +325,7 @@ async function atomicWrite(path, data) {
  */
 export async function generateAudio({
   words,
+  pronunciations = new Map(),
   inputPath,
   outputDirectory,
   quality = "standard",
@@ -368,10 +372,22 @@ export async function generateAudio({
         ),
       ]
     : await readWords(inputPath);
+  if (!premium && pronunciations.size)
+    throw new Error("明确指定英文音标需要精品英音。");
+  const overrides = new Map();
+  for (const word of words) {
+    const pronunciation = pronunciations.get(word);
+    if (!pronunciation) continue;
+    const text = pronunciationWord(pronunciation);
+    overrides.set(
+      word,
+      `<speak><phoneme alphabet="cmu" ph="${pronunciation.phonemes}">${text}</phoneme></speak>`,
+    );
+  }
   const filenames = new Map(
     words.map((word) => [
       word,
-      `${sha256(JSON.stringify(premium ? { word, ...configuration } : { word, voice, speechRate }))}.wav`,
+      `${sha256(JSON.stringify(premium ? { word, ...configuration, ssml: overrides.get(word) } : { word, voice, speechRate }))}.wav`,
     ]),
   );
   let lock;
@@ -437,6 +453,7 @@ export async function generateAudio({
         if (premium)
           ({ bytes, usage } = await downloadPremiumAudio({
             word,
+            ssml: overrides.get(word),
             configuration,
             env,
             fetcher,

@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  cp,
   mkdtemp,
   mkdir,
   writeFile,
@@ -15,6 +16,7 @@ import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { validateConfig, parseArgs, sshArgs } from "../scripts/deploy.mjs";
+import { importCibaUnit } from "../scripts/ciba-content.mjs";
 
 const project = resolve(import.meta.dirname, "..");
 const remoteScript = join(project, "scripts/deploy-remote.sh");
@@ -309,6 +311,21 @@ test("failed link creation preserves a conflicting path and the active release",
 
 test("local CLI builds and archives through a simulated SSH transport; failures propagate", async (t) => {
   const f = await fixture(t);
+  const checkout = join(f.temp, "checkout");
+  await mkdir(checkout);
+  for (const path of [
+    "index.html",
+    "package.json",
+    "vite.config.js",
+    "src",
+    "scripts",
+  ])
+    await cp(join(project, path), join(checkout, path), { recursive: true });
+  await symlink(
+    join(project, "node_modules"),
+    join(checkout, "node_modules"),
+    "dir",
+  );
   const bin = join(f.temp, "bin");
   await mkdir(bin);
   const ssh = join(bin, "ssh");
@@ -330,7 +347,7 @@ test("local CLI builds and archives through a simulated SSH transport; failures 
   const cli = (args = [], extra = {}) =>
     spawnSync(
       process.execPath,
-      [join(project, "scripts/deploy.mjs"), "--config", config, ...args],
+      [join(checkout, "scripts/deploy.mjs"), "--config", config, ...args],
       { encoding: "utf8", env: { ...env, ...extra }, timeout: 30000 },
     );
   const deployed = cli();
@@ -342,6 +359,31 @@ test("local CLI builds and archives through a simulated SSH transport; failures 
   );
   assert.match(cli(["--list"]).stdout, /READY/);
   assert.notEqual(cli([], { FAKE_SSH_FAIL: "1" }).status, 0);
+  assert.equal(await readlink(join(f.root, "current")), current);
+  const pendingUnit = join(f.temp, "unit.json");
+  await writeFile(
+    pendingUnit,
+    JSON.stringify({
+      levelId: "grade7-term1",
+      levelLabel: "初一上",
+      id: "u01",
+      title: "Unit 1",
+      entries: [
+        {
+          id: "w001",
+          section: "word",
+          english: "bamboo",
+          chinese: "竹子",
+          page: 3,
+          distractors: ["芦苇", "柳树", "松树"],
+        },
+      ],
+    }),
+  );
+  await importCibaUnit(pendingUnit, join(checkout, "public"), true);
+  const missingAudio = cli();
+  assert.equal(missingAudio.status, 1);
+  assert.match(missingAudio.stderr, /词霸录音清单尚未生成/);
   assert.equal(await readlink(join(f.root, "current")), current);
   const fakeNpm = join(bin, "npm");
   await writeFile(fakeNpm, "#!/bin/bash\nexit 17\n");

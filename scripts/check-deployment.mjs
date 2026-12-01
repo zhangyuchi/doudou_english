@@ -56,6 +56,11 @@ try {
       errors.push(`${response.status()} ${response.url()}`);
   });
   await page.goto(`http://127.0.0.1:${server.address().port}/practice/`);
+  await page.getByRole("link", { name: /^词霸/ }).click();
+  await page.getByRole("heading", { name: "词霸" }).waitFor();
+  await page.getByRole("link", { name: "返回词表选择" }).click();
+  await page.getByRole("link", { name: /^外研社七年级英语/ }).click();
+  await page.locator("#practice-workspace").waitFor();
   assert.equal(
     await page.locator("#source-summary").textContent(),
     "11 组 · 161 个听写项",
@@ -66,7 +71,7 @@ try {
   assert.equal(await page.locator('input[type="file"]').count(), 0);
   assert.deepEqual(errors, []);
   console.log(
-    "Built dist works under /practice/: 161 decoded audio files, real playback and assets load successfully; web import is disabled.",
+    "Built dist works under /practice/: word-list navigation, 161 decoded audio files and real playback passed; web import is disabled.",
   );
 } finally {
   await browser?.close();

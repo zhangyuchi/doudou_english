@@ -120,6 +120,7 @@ for (const quality of ["standard", "premium"])
       t.after(() => browser.close());
       const page = await browser.newPage();
       await page.goto(`http://127.0.0.1:${server.address().port}/`);
+      await page.getByRole("link", { name: /^外研社七年级英语/ }).click();
       const voiceURI =
         quality === "premium" ? "aliyun-premium-en-GB" : "aliyun-en-GB";
       await page

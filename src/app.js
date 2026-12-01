@@ -1,4 +1,3 @@
-import "./style.css";
 import { builtinSource, linkExtensions } from "./words.js";
 import { phoneticLabel } from "./phonetics.js";
 import { DictationPlayer, isBritish } from "./player.js";

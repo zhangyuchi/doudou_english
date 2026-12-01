@@ -88,6 +88,8 @@ try {
       errors.push(`${response.status()} ${response.url()}`);
   });
   await page.goto(url);
+  await page.getByRole("link", { name: /^外研社七年级英语/ }).click();
+  await page.locator("#practice-workspace").waitFor();
   assert.equal(
     await page.locator("#source-summary").textContent(),
     "11 组 · 161 个听写项",
@@ -101,6 +103,7 @@ try {
   await rename(join(temp, "next"), current);
   assert.equal(await (await fetch(`${url}version.txt`)).text(), "two");
   await page.reload();
+  await page.locator("#practice-workspace").waitFor();
   assert.equal(
     await page.locator("#source-summary").textContent(),
     "11 组 · 161 个听写项",

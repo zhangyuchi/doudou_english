@@ -12,6 +12,250 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+test("students choose a word list before entering practice", async ({
+  page,
+}) => {
+  await page.route("**/ciba/catalog.json", (route) =>
+    route.fulfill({ status: 404 }),
+  );
+  const chooser = page.getByRole("heading", { name: "选择词表" });
+  const practice = page.getByRole("region", { name: "练习区" });
+  await page.goto("/");
+  await expect(chooser).toBeVisible();
+  await expect(practice).toBeHidden();
+
+  const snapshot = defaultSnapshot(builtinSource);
+  snapshot.mistakes = [builtinSource.groups[0].items[0].id];
+  await page.evaluate((saved) => {
+    localStorage.setItem("ipad-dictation:v1", JSON.stringify(saved));
+  }, snapshot);
+
+  await page.getByRole("link", { name: /^词霸/ }).click();
+  await expect(page.getByRole("heading", { name: "词霸" })).toBeVisible();
+  await expect(page.getByRole("main").getByText("暂无词条")).toBeVisible();
+  await expect(practice).toBeHidden();
+  await page.goBack();
+  await expect(chooser).toBeVisible();
+
+  await page.getByRole("link", { name: /^外研社七年级英语/ }).click();
+  await expect(practice).toBeVisible();
+  await expect(page.locator("#group-list button")).toHaveCount(11);
+  await expect(page.locator("#mistakes-count")).toHaveText("1");
+  await page.getByRole("link", { name: "返回词表选择" }).click();
+  await expect(chooser).toBeVisible();
+  await expect(practice).toBeHidden();
+});
+
+test("opening practice shows progress while word-list assets are pending", async ({
+  page,
+}) => {
+  let releaseManifest;
+  const pendingManifest = new Promise((resolve) => {
+    releaseManifest = resolve;
+  });
+  await page.route("**/audio/aliyun/manifest.json", async (route) => {
+    await pendingManifest;
+    await route.fulfill({ status: 404 });
+  });
+
+  try {
+    await page.goto("/?list=fltrp", { waitUntil: "commit" });
+    await expect(
+      page.getByText("正在打开词表…", { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "返回词表选择" }),
+    ).toBeVisible();
+  } finally {
+    releaseManifest();
+  }
+  await expect(page.getByRole("region", { name: "练习区" })).toBeVisible();
+});
+
+test("词霸 selects a unit and asks one translation after three completed plays", async ({
+  page,
+}) => {
+  const revision = "3".repeat(64);
+  const reference = { id: "u01", title: "Unit 1", revision };
+  const entries = ["apple", "banana", "carrot", "grape", "lemon", "pear"].map(
+    (english, index) => ({
+      id: `w00${index + 1}`,
+      section: "word",
+      english,
+      chinese: `释义 ${index + 1}`,
+      distractors: ["干扰甲", "干扰乙", "干扰丙"],
+      page: 3,
+    }),
+  );
+  let withdrawnEntry;
+  const available = () => entries.filter(({ id }) => id !== withdrawnEntry);
+  await page.route("**/ciba/catalog.json", (route) =>
+    route.fulfill({
+      json: {
+        version: 1,
+        levels: [{ id: "grade7-term1", label: "初一上", units: [reference] }],
+      },
+    }),
+  );
+  await page.route(`**/ciba/grade7-term1/u01.${revision}.json`, (route) =>
+    route.fulfill({
+      json: {
+        version: 1,
+        levelId: "grade7-term1",
+        ...reference,
+        entries: available(),
+      },
+    }),
+  );
+  await page.route("**/audio/ciba/*.wav", (route) =>
+    route.fulfill({ body: "audio" }),
+  );
+  await page.route("**/audio/ciba/manifest.json", (route) =>
+    route.fulfill({
+      json: {
+        version: 2,
+        model: "qwen-audio-3.1-tts-flash",
+        voice: "Luna_v3.1",
+        rate: 1,
+        sampleRate: 24000,
+        entries: available().map(({ english }, index) => ({
+          english,
+          file: `${String(index + 1).repeat(64)}.wav`,
+          sha256: "a".repeat(64),
+          bytes: 100,
+        })),
+      },
+    }),
+  );
+  await page.addInitScript(() => {
+    window.cibaAudioStarts = 0;
+    window.AudioContext = class {
+      resume() {
+        return Promise.resolve();
+      }
+      decodeAudioData() {
+        return Promise.resolve({});
+      }
+      createBufferSource() {
+        return {
+          connect() {},
+          disconnect() {},
+          stop() {},
+          start() {
+            window.cibaAudioStarts++;
+            window.finishCibaAudio = () => this.onended?.();
+          },
+        };
+      }
+    };
+  });
+
+  await page.goto("/");
+  await page.getByRole("link", { name: /^词霸/ }).click();
+  await page.getByRole("link", { name: "初一上" }).click();
+  await page.getByRole("link", { name: "Unit 1" }).click();
+  await expect(
+    page.getByRole("heading", { name: "初一上 · Unit 1" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "每日练习" }).click();
+  await expect(
+    page.getByRole("heading", { name: "第 1 / 5 题" }),
+  ).toBeVisible();
+  for (let playing = 1; playing <= 3; playing++) {
+    await expect
+      .poll(() => page.evaluate(() => window.cibaAudioStarts))
+      .toBe(playing);
+    await expect(page.getByRole("radio")).toHaveCount(0);
+    await page.evaluate(() => window.finishCibaAudio());
+  }
+  await expect(page.getByRole("radio")).toHaveCount(4);
+  await page.getByRole("radio", { name: /^释义/ }).check();
+  await page.getByRole("button", { name: "提交答案" }).click();
+  await expect(page.getByText("回答正确")).toBeVisible();
+  await page.getByRole("button", { name: "下一词" }).click();
+  await expect.poll(() => page.evaluate(() => window.cibaAudioStarts)).toBe(4);
+  await page.reload();
+  await page.getByRole("button", { name: "每日练习" }).click();
+  await expect(
+    page.getByRole("heading", { name: "第 2 / 5 题" }),
+  ).toBeVisible();
+  withdrawnEntry = await page.evaluate(async () => {
+    const { openCibaStore, startCibaPractice } = await import(
+      "/src/ciba-store.js"
+    );
+    const connection = await openCibaStore();
+    const batch = await startCibaPractice(
+      connection,
+      ["grade7-term1", "u01"],
+      [],
+    );
+    connection.close();
+    return batch.questions[batch.answers.length].entryId;
+  });
+  await page.reload();
+  await page.getByRole("button", { name: "每日练习" }).click();
+  await expect(page.getByText(/当前版本缺少今日练习所需录音/)).toBeVisible();
+  expect(await page.evaluate(() => window.cibaAudioStarts)).toBe(0);
+});
+
+test("词霸 IndexedDB fixes the batch and grades duplicate submissions only once", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const result = await page.evaluate(async () => {
+    const { openCibaStore, startCibaPractice, submitCibaAnswer } = await import(
+      "/src/ciba-store.js"
+    );
+    const [first, second] = await Promise.all([
+      openCibaStore(),
+      openCibaStore(),
+    ]);
+    const unitKey = ["grade7-term1", "u99"];
+    const entry = {
+      id: "w001",
+      english: "apple",
+      chinese: "苹果",
+      distractors: ["香蕉", "草莓", "梨"],
+    };
+    const [batch, competing] = await Promise.all(
+      [first, second].map((database) =>
+        startCibaPractice(database, unitKey, [entry]),
+      ),
+    );
+    const [a, b] = await Promise.all(
+      [first, second].map((database) =>
+        submitCibaAnswer(
+          database,
+          unitKey,
+          batch.day,
+          entry.id,
+          batch.questions[0].correctIndex,
+        ),
+      ),
+    );
+    const score = await new Promise((resolve, reject) => {
+      const request = first
+        .transaction("progress")
+        .objectStore("progress")
+        .get(unitKey);
+      request.onsuccess = () => resolve(request.result[entry.id]);
+      request.onerror = () => reject(request.error);
+    });
+    first.close();
+    second.close();
+    return { batch, competing, a, b, score };
+  });
+  expect(result.batch).toEqual(result.competing);
+  expect(result.a).toEqual(result.b);
+  expect(result.a.answers).toHaveLength(1);
+  expect(result.score).toBe(1);
+});
+
+async function openPractice(page) {
+  await page.goto("/?list=fltrp");
+  await page.locator("#practice-workspace").waitFor();
+}
+
 async function mockVoices(page, british = true) {
   await page.addInitScript((available) => {
     class Utterance {
@@ -50,7 +294,7 @@ test("glossary shows headwords, phonetics, extensions and accumulates saved list
   page,
 }) => {
   await mockVoices(page);
-  await page.goto("/");
+  await openPractice(page);
   await expect(page.getByRole("link", { name: /查看原词表/ })).toHaveCount(0);
   await page.getByRole("button", { name: "查看原词表" }).click();
   const dialog = page.locator("#glossary-dialog");
@@ -171,7 +415,7 @@ test("iPad layout, English voice, hidden answers, pause and selected-item start"
   page,
 }) => {
   await mockVoices(page);
-  await page.goto("/");
+  await openPractice(page);
   await expect(page.locator("#review-list .phonetic").first()).toHaveText(
     "/wɪˈðaʊt/",
   );
@@ -227,7 +471,7 @@ test("web import controls are absent while playback and mistakes remain availabl
   page,
 }) => {
   await mockVoices(page);
-  await page.goto("/");
+  await openPractice(page);
   await expect(page.locator("#import-open")).toHaveCount(0);
   await expect(page.locator("#import-dialog")).toHaveCount(0);
   await expect(page.locator('input[type="file"]')).toHaveCount(0);
@@ -266,7 +510,7 @@ test("saved custom text is safe, mistakes survive refresh and wrong words can be
     if (!localStorage.getItem("ipad-dictation:v1"))
       localStorage.setItem("ipad-dictation:v1", JSON.stringify(snapshot));
   }, defaultSnapshot(source));
-  await page.goto("/");
+  await openPractice(page);
   await expect(page.locator("#source-title")).toHaveText("新词表");
   await expect(page.locator("#review-list")).toContainText(
     "<img src=x onerror=alert(1)>",
@@ -297,7 +541,7 @@ test("bundled audio plays and advances without any system British voice", async 
       configurable: true,
     }),
   );
-  await page.goto("/");
+  await openPractice(page);
   await expect(page.locator("#voice-select")).toHaveValue("bundled-en-GB");
   await expect(page.locator("#voice-preview")).toBeEnabled();
   await page.locator("#voice-preview").click();
@@ -363,7 +607,7 @@ test("bundled and Aliyun recordings request media playback before creating an iP
       }
     };
   });
-  await page.goto("/");
+  await openPractice(page);
   expect(await page.evaluate(() => navigator.audioSession.type)).toBe("auto");
   let starts = 0;
   for (const voice of ["bundled-en-GB", "aliyun-en-GB"]) {
@@ -386,7 +630,7 @@ test("preview preserves selected item and repeat settings, voice refresh preserv
   page,
 }) => {
   await mockVoices(page);
-  await page.goto("/");
+  await openPractice(page);
   await page.locator("#voice-select").selectOption("uk");
   await page.getByRole("button", { name: "② 纸上听写" }).click();
   await page.locator("#repeat-select").selectOption("2");
@@ -425,7 +669,7 @@ test("unknown saved audio blocks a session but allows explicit system British sp
   await page.addInitScript((snapshot) => {
     localStorage.setItem("ipad-dictation:v1", JSON.stringify(snapshot));
   }, defaultSnapshot(source));
-  await page.goto("/");
+  await openPractice(page);
   await expect(page.locator("#voice-help")).toContainText("1 / 2");
   await expect(page.locator("#review-start")).toBeDisabled();
   await expect(
@@ -451,7 +695,7 @@ test("audio download failure stops without switching voices or advancing", async
   await page.route("**/audio/without.wav", (route) =>
     route.fulfill({ status: 404 }),
   );
-  await page.goto("/");
+  await openPractice(page);
   await page.locator("#review-start").click();
   await expect(page.locator("#playback-title")).toHaveText("朗读暂时停止");
   await expect(page.locator("#playback-help")).toContainText("404");
@@ -463,7 +707,7 @@ test("malformed saved data stay intact until explicit recovery", async ({
   page,
 }) => {
   await mockVoices(page);
-  await page.goto("/");
+  await openPractice(page);
   await page.evaluate(() =>
     localStorage.setItem("ipad-dictation:v1", "broken"),
   );
@@ -532,7 +776,7 @@ test("a newly published list appears after refresh, plays Aliyun audio and respe
   await page.route(`**/audio/aliyun/${file}`, (route) =>
     route.fulfill({ contentType: "audio/wav", body: wav }),
   );
-  await page.goto("/");
+  await openPractice(page);
   await expect(page.locator("#source-title")).toHaveText("外研社七年级英语");
   version = 1;
   await page.reload();
@@ -614,7 +858,7 @@ test("premium publication switches voice without losing same-list mistakes and s
   await page.route(`**/audio/aliyun/**/${file}`, (route) =>
     route.fulfill({ contentType: "audio/wav", body: wav }),
   );
-  await page.goto("/");
+  await openPractice(page);
   await expect(page.locator("#voice-select")).toHaveValue("aliyun-en-GB");
   await page.getByRole("button", { name: "③ 核对答案" }).click();
   await page.getByRole("checkbox", { name: "标记错词 apple" }).check();

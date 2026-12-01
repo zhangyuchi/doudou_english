@@ -8,6 +8,7 @@
     />
     <meta name="theme-color" content="#153e35" />
     <title>听写时光 · 英音纸上听写</title>
+    <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <header class="site-header">
@@ -17,8 +18,40 @@
       >
       <span class="dialect-tag"><span></span>英国英语 · 纸上听写</span>
     </header>
-    <main class="workspace">
+    <main id="word-list-picker" class="word-list-page">
+      <h1>选择词表</h1>
+      <p id="practice-load-error" class="message warning" role="alert" hidden>
+        练习页加载失败，请刷新后重试。
+      </p>
+      <div class="word-list-options">
+        <a class="word-list-card" href="?list=fltrp">
+          <div>
+            <strong>外研社七年级英语</strong>
+            <small>11 组 · 161 项</small>
+          </div>
+          <span class="word-list-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="word-list-card" href="?list=ciba">
+          <div>
+            <strong>词霸</strong>
+            <small>按单元练习</small>
+          </div>
+          <span class="word-list-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </main>
+    <main id="ciba-word-list" class="word-list-page" hidden>
+      <a class="word-list-back" href="./">返回词表选择</a>
+      <h1>词霸</h1>
+      <div id="ciba-content"><p class="word-list-empty">正在加载词表…</p></div>
+    </main>
+    <main id="practice-loading" class="word-list-page" hidden>
+      <a class="word-list-back" href="./">返回词表选择</a>
+      <p class="word-list-empty" role="status">正在打开词表…</p>
+    </main>
+    <main id="practice-workspace" class="workspace" hidden>
       <aside class="sidebar">
+        <a class="word-list-back" href="./">返回词表选择</a>
         <div class="sidebar-heading">
           <span class="eyebrow">你的词表</span>
         </div>
@@ -154,7 +187,7 @@
         </div>
       </section>
     </main>
-    <footer>
+    <footer class="practice-footer">
       每次一组，每天一点。<span>设置与错词保存在当前浏览器。</span>
     </footer>
     <dialog id="glossary-dialog" class="glossary-dialog">
@@ -184,7 +217,7 @@
         </table>
       </div>
     </dialog>
-    <script type="module" src="/src/app.js"></script>
+    <script type="module" src="/src/main.js"></script>
     <footer>
       <p>
         英音由开放录音与本地合成提供 ·

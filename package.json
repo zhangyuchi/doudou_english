@@ -8,6 +8,9 @@
   },
   "scripts": {
     "audio:aliyun": "node --env-file-if-exists=.env.local scripts/generate-aliyun-audio.mjs",
+    "ciba:import": "node scripts/ciba-content.mjs import",
+    "ciba:audio": "node --env-file-if-exists=.env.local scripts/ciba-content.mjs audio",
+    "ciba:check": "node scripts/ciba-content.mjs check",
     "import:aliyun": "node --env-file-if-exists=.env.local scripts/import-aliyun-list.mjs",
     "dev": "vite",
     "build": "vite build",

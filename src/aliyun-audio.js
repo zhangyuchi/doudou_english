@@ -13,6 +13,18 @@ export const premiumVoices = {
   "Luca_v3.1": "Luca · 英式男声",
 };
 
+/** Limit phoneme overrides to one plain English word and CMU symbols. */
+export function pronunciationWord({ english, spoken, phonemes }) {
+  const word = normalizeWord(spoken ?? english);
+  if (
+    !/^[a-z]+$/.test(word) ||
+    typeof phonemes !== "string" ||
+    !/^[A-Z]{1,2}[012]?(?: [A-Z]{1,2}[012]?){0,14}$/.test(phonemes)
+  )
+    throw new Error("英文音标配置无效，请使用单个单词与 CMU 音标。");
+  return word;
+}
+
 /** Validate the private generated catalog before using it as a file index or browser voice. */
 export function validateAliyunManifest(manifest) {
   const standard =
