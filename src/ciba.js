@@ -94,9 +94,11 @@ function vocabularyResetControl(level, unit, isCurrent) {
   return controls;
 }
 
-function wordSection(title, entries) {
+function wordSection(title, entries, start = 1) {
   const section = element("section", "", "ciba-words");
-  const list = element("ul");
+  // <ol start> gives each unit one continuous sequence across 词汇 and 重点短语.
+  const list = element("ol");
+  list.start = start;
   for (const entry of entries) {
     const item = element("li");
     const vocabulary = element("div");
@@ -111,7 +113,9 @@ function wordSection(title, entries) {
       label.append(notation);
       vocabulary.append(label);
     }
-    item.append(vocabulary, element("span", entry.chinese));
+    const row = element("div", "", "ciba-word-row");
+    row.append(vocabulary, element("span", entry.chinese));
+    item.append(row);
     list.append(item);
   }
   section.append(element("h3", `${title}（${entries.length}）`), list);
@@ -409,18 +413,14 @@ async function showUnit(level, reference, isCurrent) {
         "word-list-back ciba-cloze-link",
       ),
     );
+  const words = unit.entries.filter(({ section }) => section === "word");
+  const phrases = unit.entries.filter(({ section }) => section === "phrase");
   content.replaceChildren(
     link("返回单元选择", `#${level.id}`),
     element("h2", `${level.label} · ${unit.title}`),
     lesson,
-    wordSection(
-      "词汇",
-      unit.entries.filter(({ section }) => section === "word"),
-    ),
-    wordSection(
-      "重点短语",
-      unit.entries.filter(({ section }) => section === "phrase"),
-    ),
+    wordSection("词汇", words),
+    wordSection("重点短语", phrases, words.length + 1),
   );
   const preparing = preparePractice(
     lesson,

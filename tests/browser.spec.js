@@ -1247,3 +1247,32 @@ test("词霸 concurrent next batches retain prior answers and reject stale submi
   expect(result.nextAnswers).toHaveLength(1);
   expect(result.progress).toEqual({ w001: 2 });
 });
+
+test("词霸 unit word list numbers 词汇 and 重点短语 in one continuous sequence", async ({
+  page,
+}) => {
+  await page.goto("/?list=ciba#grade7-term1/u01");
+  const sections = page.locator(".ciba-words");
+  await expect(sections).toHaveCount(2);
+  const lists = await sections.evaluateAll((nodes) =>
+    nodes.map((section) => {
+      const list = section.querySelector("ol");
+      return {
+        title: section.querySelector("h3").textContent,
+        start: list?.start,
+        count: list?.querySelectorAll(":scope > li").length ?? 0,
+        numbered: list
+          ? getComputedStyle(list).listStyleType === "decimal"
+          : false,
+      };
+    }),
+  );
+  const [words, phrases] = lists;
+  expect(words.title).toBe(`词汇（${words.count}）`);
+  expect(phrases.title).toBe(`重点短语（${phrases.count}）`);
+  expect(words.count).toBeGreaterThan(0);
+  expect(phrases.count).toBeGreaterThan(0);
+  expect(words.start).toBe(1);
+  expect(phrases.start).toBe(words.count + 1);
+  expect(lists.every(({ numbered }) => numbered)).toBe(true);
+});

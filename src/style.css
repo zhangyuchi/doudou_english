@@ -195,19 +195,25 @@ a {
   color: var(--green);
   margin: 0 0 16px;
 }
-.ciba-words ul {
-  display: grid;
-  list-style: none;
+.ciba-words ol {
+  list-style: decimal;
   margin: 0;
-  padding: 0;
+  /* Room for three-digit numbers such as "117." */
+  padding: 0 0 0 3.4ch;
 }
 .ciba-words li {
+  padding: 10px 0 10px 0.6ch;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.ciba-words li::marker {
+  color: #5c6d63;
+  font-variant-numeric: tabular-nums;
+}
+.ciba-word-row {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: 16px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
-  overflow-wrap: anywhere;
 }
 .ciba-phonetic {
   margin-top: 3px;
