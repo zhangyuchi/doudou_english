@@ -8,6 +8,7 @@
   },
   "scripts": {
     "audio:aliyun": "node --env-file-if-exists=.env.local scripts/generate-aliyun-audio.mjs",
+    "passages:audio": "node --env-file-if-exists=.env.local scripts/passages-audio.mjs",
     "ciba:import": "node scripts/ciba-content.mjs import",
     "ciba:audio": "node --env-file-if-exists=.env.local scripts/ciba-content.mjs audio",
     "ciba:check": "node scripts/ciba-content.mjs check",

@@ -38,7 +38,46 @@
           </div>
           <span class="word-list-arrow" aria-hidden="true">→</span>
         </a>
+        <a class="word-list-card" href="?list=passages">
+          <div><strong>听力练习</strong><small>选一篇，反复听</small></div>
+          <span class="word-list-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
+    </main>
+    <main id="passages" class="word-list-page" hidden>
+      <a class="word-list-back" href="./">返回词表选择</a>
+      <h1>听力练习</h1>
+      <div id="passage-options">
+        <p class="word-list-empty">正在加载短文…</p>
+      </div>
+      <section id="passage-reader" hidden>
+        <h2 lang="en"></h2>
+        <div class="passage-controls">
+          <button id="passage-toggle" type="button" class="primary-button">
+            开始循环播放
+          </button>
+          <div class="passage-speed" role="group" aria-label="语速">
+            <span>语速</span
+            ><button
+              type="button"
+              class="secondary-button"
+              data-speed="0.75"
+              aria-pressed="false"
+            >
+              慢速</button
+            ><button
+              type="button"
+              class="secondary-button"
+              data-speed="1"
+              aria-pressed="true"
+            >
+              正常
+            </button>
+          </div>
+          <span role="status"></span>
+        </div>
+        <article lang="en"></article>
+      </section>
     </main>
     <main id="ciba-word-list" class="word-list-page" hidden>
       <a class="word-list-back" href="./">返回词表选择</a>

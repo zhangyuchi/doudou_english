@@ -182,6 +182,55 @@ a {
   margin: 0;
   color: #5c6d63;
 }
+#passage-options,
+.passage-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  color: var(--green);
+  font-size: 14px;
+}
+#passages button {
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+#passage-options [aria-pressed="true"] {
+  background: #e7ece1;
+  color: var(--green);
+  border-color: currentColor;
+}
+.passage-speed {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.passage-speed [aria-pressed="true"] {
+  background: #e7ece1;
+  color: var(--green);
+  border-color: currentColor;
+}
+#passage-reader {
+  margin-top: 20px;
+  padding: clamp(18px, 4vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fffefb;
+  overflow-wrap: anywhere;
+}
+#passage-reader h2 {
+  color: var(--green);
+  margin: 0 0 16px;
+  font-size: 28px;
+}
+#passage-reader article {
+  font:
+    clamp(19px, 2.6vw, 23px) / 1.65 Georgia,
+    serif;
+}
+#passage-reader p:last-child {
+  margin-bottom: 0;
+}
 .ciba-practice,
 .ciba-words {
   padding: clamp(16px, 4vw, 26px);

@@ -88,6 +88,14 @@ point out,"指出,指明",2
 
 单组超过 15 项时命令按 15 项分组。每份文件最多 20 MB、100 页、2000 项。命令在维护电脑读取文件，显式执行时向阿里云发送英文词项；部署只上传生成的网站和音频。
 
+## 追加听力练习短文
+
+在 `public/passages/passages.json` 的 `passages` 数组中追加一项，例如 `{"id":"spring","title":"Spring","paragraphs":["Spring is here.","The trees are green."]}`。`id` 唯一，以小写字母或数字开头，可含连字符；每段写成一个字符串，`audio` 留给脚本填写。
+
+1. 运行 `npm run passages:audio` 预览，不写文件、不调用接口。
+2. 在 `.env.local` 配好北京地域的 `DASHSCOPE_API_KEY` 和 `DASHSCOPE_WORKSPACE_ID`，运行 `npm run passages:audio -- --execute`（按量计费）。脚本用 Luna_v3.1 英音整篇合成，按正文哈希复用已有录音，只改标题不会重新合成。
+3. 提交更新后的 `public/passages/passages.json`；`public/audio/passages/` 已被 Git 忽略，音频仅留在本机用于构建并随 `dist/` 部署。新克隆环境重新运行第 2 步即可生成。打开 `?list=passages` 试听，无需改页面代码。
+
 ## 英音、错词与记录
 
 默认“预置英音”覆盖内置 161 项，资源随网站部署，练习时不调用第三方语音服务。首次点击开始或试听会解锁浏览器音频；切后台会暂停，回前台需手动继续。来源、作者、逐文件许可和生成参数见网站页脚“来源与许可”及 [音频说明](docs/audio.md)。

@@ -193,16 +193,20 @@ async function loadManifest(directory, configuration) {
  * Only the workspace endpoint receives the key; signed download URLs are never logged
  * or persisted, and only Beijing OSS HTTPS hosts may receive an unauthenticated GET.
  */
-async function downloadPremiumAudio({
+export async function downloadPremiumAudio({
   word,
   ssml,
   configuration,
   env,
   fetcher,
   signal,
+  timeout = 30000,
 }) {
   const requestSignal = () =>
-    AbortSignal.any([AbortSignal.timeout(30000), ...(signal ? [signal] : [])]);
+    AbortSignal.any([
+      AbortSignal.timeout(timeout),
+      ...(signal ? [signal] : []),
+    ]);
   const response = await fetcher(
     `https://${env.DASHSCOPE_WORKSPACE_ID}.cn-beijing.maas.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer`,
     {

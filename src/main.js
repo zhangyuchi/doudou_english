@@ -15,6 +15,15 @@ if (selectedList === "fltrp") {
   } finally {
     loading.hidden = true;
   }
+} else if (selectedList === "passages") {
+  picker.hidden = true;
+  document.getElementById("passages").hidden = false;
+  try {
+    await import("./passages.js");
+  } catch {
+    document.getElementById("passage-options").textContent =
+      "短文加载失败，请刷新后重试。";
+  }
 } else if (selectedList === "ciba") {
   picker.hidden = true;
   document.getElementById("ciba-word-list").hidden = false;
